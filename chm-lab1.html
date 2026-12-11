@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Защита ЛР1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  study night before a defense: calm, exact, playful only in the pictures
+   IDEA   a blackboard of live math animations: every idea of the lab is a moving picture you can poke
+   PICTURE the lab's own elastic grid settling into Ku=f, red markers = solution of the linear system
+   COLOUR deep slate ground, chalk ink, blue leads, yellow = pivot/accent, red = error, green/orange support
+   TYPE   Golos Text 800 for titles, Golos Text for text, JetBrains Mono for code
+   LAYOUT title across the top, live figure full width under it; sections = figure + text in two columns, stacked under 820px */
+:root{color-scheme:dark;--bg:#12151a;--panel:#191d24;--panel2:#20252e;--line:#2c323c;--ink:#e9ecef;--mute:#a0a9b3;--blue:#58c4dd;--yellow:#f4d35e;--red:#ff6b6b;--green:#7bd389;--orange:#ff9f43;--pink:#f78fb3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.4vw,54px)}
+h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:10px}
+h3{font-size:20px;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.band:nth-of-type(even){background:var(--panel)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);font-size:17.5px;max-width:72ch}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;margin-top:18px}
+.two.r{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+@media(max-width:820px){.two,.two.r{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:320px;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.band:nth-of-type(even) .fig{background:#14181e}
+.fig>canvas,.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{color:var(--mute);font-size:14px;margin-top:8px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:12px 0}
+.ctl label{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mute)}
+.ctl output{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:4.5em;display:inline-block}
+input[type=range]{-webkit-appearance:none;appearance:none;width:170px;height:44px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--line);border-radius:2px}
+input[type=range]::-moz-range-track{height:4px;background:var(--line);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--blue);margin-top:-8px;border:3px solid var(--bg)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--blue);border:3px solid var(--bg)}
+input[type=range]:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+button{font:600 15px "Golos Text",sans-serif;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--blue)}
+button:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+button.on{background:var(--blue);color:#0d1116;border-color:var(--blue)}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--panel2);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mute)}
+.y{color:var(--yellow)}.b{color:var(--blue)}.r{color:var(--red)}.g{color:var(--green)}.o{color:var(--orange)}.m{color:var(--mute)}
+.note{border-left:3px solid var(--yellow);padding:8px 14px;background:color-mix(in srgb,var(--yellow) 7%,transparent);border-radius:0 10px 10px 0;margin:14px 0;max-width:75ch}
+.note.bl{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 7%,transparent)}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+.nav a{flex:none;color:var(--mute);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:8px}
+.nav a:hover{color:var(--ink);background:var(--panel2)}
+.mapr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0}
+.st{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;text-decoration:none;color:var(--ink)}
+.st.k{border-color:var(--blue)}
+.st.kb{border-color:var(--orange)}
+.arr{color:var(--mute)}
+.lane{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:10px;align-items:start;margin:14px 0}
+.lane>b{font-size:28px;line-height:1.3}
+.mxs{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;margin:10px 0}
+.mxw{display:flex;flex-direction:column;gap:4px}
+.mxw>span{font-size:13px;color:var(--mute)}
+table.mx{border-collapse:collapse;font:15px "JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+table.mx td{padding:5px 8px;text-align:right;border:1px solid transparent;transition:background .25s,color .25s;white-space:nowrap}
+table.mx td.sep{border-left:2px solid var(--mute)}
+table.mx td.col{background:color-mix(in srgb,var(--yellow) 12%,transparent)}
+table.mx td.piv{background:var(--yellow);color:#111;font-weight:600}
+table.mx tr.sw td{background:color-mix(in srgb,var(--pink) 22%,transparent)}
+table.mx td.mul{background:color-mix(in srgb,var(--blue) 35%,transparent);color:#fff}
+table.mx td.z{color:var(--green)}
+table.mx td.dim{color:#5d6670}
+table.mx td.x{background:color-mix(in srgb,var(--green) 25%,transparent)}
+.step{min-height:4.8em;background:var(--panel2);border-radius:10px;padding:10px 14px;margin:8px 0;max-width:75ch}
+.bars{display:grid;gap:8px;margin:10px 0}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:18px;border-radius:4px;background:var(--blue);min-width:2px;transition:width .3s}
+.bar em{font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute);font-size:14px}
+.digits{display:grid;grid-template-columns:4.5em minmax(0,1fr) auto;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.dg{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:2px}
+.dg i{height:20px;border-radius:2px;background:var(--red);opacity:.75}
+.dg i.ok{background:var(--green);opacity:1}
+.scroll{overflow-x:auto}
+table.t{border-collapse:collapse;font-size:15px;width:100%}
+table.t th{text-align:left;color:var(--mute);font-weight:600;border-bottom:1px solid var(--line);padding:6px 8px;font-size:14px}
+table.t td{border-bottom:1px solid var(--line);padding:6px 8px;vertical-align:top}
+table.t td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+pre{font:13.5px/1.55 "JetBrains Mono",monospace;background:#0e1115;border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto;margin:0}
+pre .h{background:color-mix(in srgb,var(--yellow) 16%,transparent);display:inline-block;min-width:100%}
+pre .c{color:#7d8792}
+pre .n{color:var(--yellow);font-weight:600}
+code{font-family:"JetBrains Mono",monospace;font-size:.92em;background:var(--panel2);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+ol.ex{margin:0;padding-left:1.4em}
+ol.ex li{margin-bottom:8px}
+details.qa{background:var(--panel2);border:1px solid var(--line);border-radius:12px;margin:10px 0;max-width:900px}
+details.qa summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none;display:flex;gap:12px;align-items:flex-start}
+details.qa summary::-webkit-details-marker{display:none}
+details.qa summary::before{content:"+";color:var(--yellow);font-weight:800;width:1em;flex:none}
+details.qa[open] summary::before{content:"−"}
+details.qa .a{padding:0 16px 14px 44px}
+details.qa .a p{margin-bottom:8px}
+.know{margin-left:auto;display:flex;align-items:center;gap:6px;font-weight:400;font-size:13px;color:var(--mute);flex:none}
+.prog{font-size:15px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hist{font:13.5px/1.5 "JetBrains Mono",monospace;background:var(--panel2);border-radius:10px;padding:10px 12px;max-height:220px;overflow:auto;font-variant-numeric:tabular-nums}
+.hero h1{max-width:18ch}
+.herotop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:end}
+@media(max-width:820px){.herotop{grid-template-columns:minmax(0,1fr)}}
+.plan{margin:0;padding-left:1.2em;color:var(--mute);font-size:15.5px}
+.plan b{color:var(--ink)}
+@media(max-width:600px){table.t{font-size:13px}.bar{grid-template-columns:6.5em minmax(0,1fr) auto}input[type=range]{width:130px}}
+.fx{font:italic 400 clamp(28px,4.4vw,44px)/1.5 "Times New Roman",Georgia,serif;display:flex;flex-wrap:wrap;align-items:center;gap:0 .12em;margin:16px 0 8px}
+.fx .tk{cursor:pointer;border-radius:8px;padding:0 .1em;border-bottom:3px solid transparent;transition:background .2s,border-color .2s;outline:none}
+.fx .tk:hover,.fx .tk.act,.fx .tk:focus-visible{background:color-mix(in srgb,currentColor 16%,transparent);border-bottom-color:currentColor}
+.fx .tk sub{font-size:.58em}
+.fx .op{color:var(--mute);font-style:normal;padding:0 .12em}
+.fx .eq{font-style:normal;color:var(--ink);padding:0 .25em}
+.fx .par{color:var(--ink);font-style:normal}
+.fx .sig{display:inline-flex;flex-direction:column;align-items:center;line-height:1;font-style:normal;padding:.1em .15em}
+.fx .sig small{font:italic 14px "Times New Roman",Georgia,serif;margin-top:2px}
+.rowstrip{display:grid;grid-template-columns:repeat(25,minmax(34px,1fr));gap:3px;font:13px "JetBrains Mono",monospace;min-width:900px}
+.rowstrip div{background:var(--panel2);border-radius:6px;text-align:center;padding:4px 0;font-variant-numeric:tabular-nums}
+.rowstrip div i{display:block;font-style:normal;font-size:10.5px;color:var(--mute)}
+.rowstrip div.z{color:#5d6670}
+.rowstrip div.d{background:var(--yellow);color:#111}.rowstrip div.d i{color:#333}
+.rowstrip div.n{background:color-mix(in srgb,var(--blue) 35%,transparent);color:#fff}
+table.gl td:first-child{font:italic 17px "Times New Roman",Georgia,serif;white-space:nowrap;color:var(--yellow)}
+table.gl td:nth-child(2){color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},options:{enableMenu:false}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js" async></script>
+</head>
+<body>
+
+<section class="band hero" id="top">
+<div class="wrap">
+ <div class="herotop">
+  <div>
+   <h1>Защита ЛР1: численные методы алгебры, в картинках</h1>
+   <p class="lead" style="margin-top:14px">Каждая идея лабы — живая картинка: двигай ползунки, жми на узлы, предсказывай, потом проверяй. Числа взяты из вашего прогона <code>Lab1_A.ipynb</code>.</p>
+  </div>
+  <ol class="plan">
+   <li><b>Карта</b> — 2 минуты: что вообще было в лабе.</li>
+   <li><b>Блок А</b> — решётка → Гаусс/LU/Холецкий → итерации → обусловленность.</li>
+   <li><b>Блок Б</b> — Ньютон и рука-манипулятор.</li>
+   <li><b>Код и вопросы</b> — проговорить вслух, отметить «знаю».</li>
+  </ol>
+ </div>
+ <div class="two" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
+  <div>
+   <div class="fig" style="height:clamp(340px,48vw,480px)"><canvas id="hero"></canvas></div>
+   <p class="cap">Решётка 5×5 из лабы. Цветные площадки — физика \(M\ddot u + C\dot u + Ku = f\) (как MuJoCo в А3). <span class="r">Красные точки</span> — решение СЛАУ \(Ku=f\) нашим Гауссом. Нажми на площадку, чтобы добавить/снять груз. Прогибы больше 30 см на рисунке сжаты.</p>
+  </div>
+  <div>
+   <div class="ctl" style="margin-top:0">
+    <label>k₀ (опоры) <input type="range" id="hk0" min="0" max="7" step="1" value="5"><output id="hk0o"></output></label>
+    <label>k_c (связи) <input type="range" id="hkc" min="5" max="100" step="5" value="40"><output id="hkco"></output></label>
+    <label>Груз F <input type="range" id="hF" min="1" max="20" step="1" value="8"><output id="hFo"></output></label>
+   </div>
+   <div class="ctl">
+    <button id="hShake">Отпустить заново</button>
+    <button id="hLab">Как в лабе</button>
+    <button id="hFree">k₀ = 0</button>
+    <button id="hBal">Уравновесить нагрузку</button>
+   </div>
+   <div class="kpis">
+    <div class="kpi"><b id="hDef">—</b><span>макс. прогиб u*</span></div>
+    <div class="kpi"><b id="hCond">—</b><span>ν(K) = λmax/λmin</span></div>
+    <div class="kpi"><b id="hErr">—</b><span>‖u(t) − u*‖, физика vs СЛАУ</span></div>
+   </div>
+   <div class="fig" style="height:130px;min-height:130px"><svg id="herr"></svg></div>
+   <p class="cap" id="hMsg">Ошибка физики относительно СЛАУ падает экспоненциально, ≈ e^(−2t): все моды затухают с одной скоростью c/2m = 0.6/(2·0.15) = 2 с⁻¹. За 6 с — до ~10⁻⁶, как в А3 (2.67·10⁻⁶).</p>
+  </div>
+ </div>
+</div>
+</section>
+
+<nav class="nav"><div class="scroll">
+ <a href="#map">Карта</a><a href="#read">Читаем формулы</a><a href="#grid">Решётка и K</a><a href="#gauss">Гаусс и LU</a><a href="#eps">Зачем главный</a><a href="#cost">Цена</a><a href="#chol">Холецкий</a><a href="#iter">Якоби и Зейдель</a><a href="#cond">Обусловленность</a><a href="#k0">k₀ и спектр</a><a href="#newton">Ньютон</a><a href="#arm">Рука</a><a href="#traj">Траектория</a><a href="#code">Код</a><a href="#qa">Вопросы</a><a href="#nums">Числа</a>
+</div></nav>
+
+<section class="band" id="map">
+<div class="wrap">
+ <h2>Вся лаба — две физические задачи, внутри которых сидит линейная алгебра</h2>
+ <p class="lead">Запомни скелет: блок А — решаем одну линейную систему разными способами и выясняем, когда это точно. Блок Б — нелинейная система, которую Ньютон сводит к цепочке линейных, решаемых тем же <code>gauss</code>.</p>
+ <div class="lane"><b class="b">А</b><div>
+  <div class="mapr"><a class="st" href="#grid">Решётка пружин</a><span class="arr">→</span><a class="st k" href="#grid">Ku = f</a><span class="arr">→</span><a class="st" href="#gauss">А1: Гаусс, LU, Холецкий</a><span class="arr">или</span><a class="st" href="#iter">А2: Якоби, Зейдель</a></div>
+  <div class="mapr"><span class="arr">проверки:</span><a class="st" href="#top">А3: MuJoCo падает в то же положение</a><a class="st" href="#k0">А4: размер, 12 нагрузок, старт, k₀, k₀=0</a><a class="st" href="#cond">А5: Гильберт, HᵀH, BᵀB+αI</a></div>
+ </div></div>
+ <div class="lane"><b class="o">Б</b><div>
+  <div class="mapr"><a class="st" href="#arm">Рука из 2 звеньев</a><span class="arr">→</span><a class="st kb" href="#arm">p(q) = p*</a><span class="arr">→</span><a class="st" href="#newton">Б1: Ньютон</a><span class="arr">→ каждый шаг:</span><a class="st k" href="#gauss">J·Δq = −F через gauss из А1</a></div>
+  <div class="mapr"><span class="arr">опыты:</span><a class="st" href="#arm">Б2: карта стартов, недостижимая цель, сингулярность</a><a class="st" href="#traj">Б3: восьмёрка, три вида ошибки</a></div>
+ </div></div>
+ <div class="note">На защите препод проверяет три вещи: <b>объяснить код</b>, <b>предсказать</b>, что будет при смене параметра, и <b>провести эксперимент</b>. Каждый раздел ниже заканчивается тем, что из него спрашивают.</div>
+</div>
+</section>
+
+<section class="band" id="read">
+<div class="wrap">
+ <h2>Как читать формулу: разберём одну до последней буквы</h2>
+ <p class="lead">Формулы лабы собраны из одних и тех же кирпичиков. Сначала разберём главную: уравнение равновесия одной площадки. Нажимай на цветные кусочки формулы, тяни площадки мышью и смотри, как меняются силы. Ниже лежат словарь значков и все остальные формулы, пересказанные словами.</p>
+ <div class="fx" id="fx">
+  <span class="tk g" data-k="k0">k<sub>0</sub></span><span class="tk y" data-k="ui">u<sub>i</sub></span>
+  <span class="op">+</span>
+  <span class="tk b sig" data-k="sum"><span>Σ</span><small>j ∈ N(i)</small></span>
+  <span class="tk b" data-k="kc">k<sub>c</sub></span><span class="tk par" data-k="diff">(</span><span class="tk y" data-k="ui">u<sub>i</sub></span><span class="op">−</span><span class="tk o" data-k="uj">u<sub>j</sub></span><span class="tk par" data-k="diff">)</span>
+  <span class="tk eq" data-k="eq">=</span>
+  <span class="tk r" data-k="fi">f<sub>i</sub></span>
+ </div>
+ <div class="step" id="fxInfo" style="max-width:none">Нажми или наведи на любой кусочек формулы — он подсветится и на картинке.</div>
+ <div class="two">
+  <div>
+   <div class="fig" style="height:clamp(360px,46vw,460px)"><canvas id="rc" style="touch-action:none;cursor:grab"></canvas></div>
+   <p class="cap">Площадка i (жёлтая) и её соседи (оранжевые), вид сбоку-сверху. <span class="g">Зелёная</span> пружина — опора k₀, <span class="b">синие</span> — связи k_c, <span class="r">красная</span> стрелка — груз. Пунктир — где площадка стоит без нагрузки. <b>Тяни любую площадку вверх-вниз.</b></p>
+   <div class="ctl">
+    <span class="m">Какая площадка:</span>
+    <button data-n="12" class="on">центр (4 соседа)</button><button data-n="2">край (3)</button><button data-n="0">угол (2)</button>
+   </div>
+   <div class="ctl">
+    <button id="rGrid">Взять прогибы из решётки</button>
+    <button id="rGo">Отпустить площадку i</button>
+    <label>f<sub>i</sub> <input type="range" id="rF" min="0" max="20" step="0.5" value="8"><output id="rFo"></output></label>
+   </div>
+  </div>
+  <div>
+   <h3 style="margin-top:0">Подставляем числа</h3>
+   <div class="hist" id="rEq" style="max-height:none;white-space:normal"></div>
+   <div class="step" id="rBal" style="min-height:0;margin-top:10px"></div>
+   <h3>Почему это работает — три идеи</h3>
+   <p><b>1. Закон Гука:</b> пружина тянет с силой «жёсткость × насколько её растянули». Опорная пружина сжата на u<sub>i</sub> — выталкивает площадку вверх с силой <span class="g">k₀·u<sub>i</sub></span>.</p>
+   <p><b>2. Связь тянет только при разнице высот.</b> Пружина между i и j растянута на <span class="y">u<sub>i</sub></span> − <span class="o">u<sub>j</sub></span>. Опусти соседа на ту же высоту — синяя пружина ослабнет, её сила станет 0. Опусти соседа ниже — сила сменит знак: связь потянет площадку вниз.</p>
+   <p><b>3. Равновесие = сумма сил ноль</b> (второй закон Ньютона при нулевом ускорении). Слева всё, чем пружины тянут вверх, справа — чем груз давит вниз.</p>
+   <div class="note bl">Нажми «Отпустить площадку i»: соседи заморожены, площадка сама встаёт туда, где формула выполняется. Это <b>ровно один шаг метода Якоби</b> для одной площадки: u<sub>i</sub> = (f<sub>i</sub> + k<sub>c</sub>·Σu<sub>j</sub>) / (k₀ + |N(i)|·k<sub>c</sub>). Якоби делает так для всех 25 площадок сразу и повторяет, пока все не успокоятся.</div>
+  </div>
+ </div>
+
+ <h3>Раскрываем скобки — и получаем строку матрицы K</h3>
+ <div class="hist" id="rRow" style="max-height:none;white-space:normal"></div>
+ <div class="scroll" style="margin-top:8px"><div class="rowstrip" id="rStrip"></div></div>
+ <p class="cap">Строка выбранной площадки в матрице K: 25 клеток, по одной на каждую площадку. <span class="y">Жёлтая</span> — диагональ, <span class="b">синие</span> — соседи, остальные нули.</p>
+ <p>Выпиши такое уравнение для каждой из 25 площадок и поставь их друг под другом — получится <b>Ku = f</b>. Строка i матрицы K, умноженная на столбец u, — это ровно левая часть уравнения площадки i. Вся «матрица жёсткости» — просто таблица коэффициентов этих 25 уравнений.</p>
+
+ <h3>Словарь значков</h3>
+ <div class="scroll"><table class="t gl">
+  <tr><th>Значок</th><th>Как читать</th><th>Что значит</th></tr>
+  <tr><td>u<sub>i</sub>, x<sub>i</sub>, f<sub>i</sub></td><td>«у-итое»</td><td>Число номер i из вектора. Нижний индекс — это всегда номер, а не степень. Вектор u — столбец из 25 чисел u<sub>0</sub>…u<sub>24</sub>.</td></tr>
+  <tr><td>a<sub>ij</sub>, K<sub>ij</sub></td><td>«а-и-житое»</td><td>Элемент матрицы: строка i, столбец j.</td></tr>
+  <tr><td>x<sup>(k)</sup></td><td>«x на k-м шаге»</td><td>Номер итерации. Скобки означают, что это <b>не степень</b>.</td></tr>
+  <tr><td>Σ<sub>j∈N(i)</sub></td><td>«сумма по j из N(i)»</td><td>Выпиши выражение для каждого j из множества и сложи. Σ<sub>j&gt;i</sub> — по всем j больше i, Σ<sub>j≠i</sub> — по всем, кроме i.</td></tr>
+  <tr><td>∈, N(i), |N(i)|</td><td>«принадлежит», «соседи i», «число соседей»</td><td>N — от neighbours. |…| вокруг множества — сколько в нём элементов.</td></tr>
+  <tr><td>Ax, Ku</td><td>«A на x»</td><td>Матрица на вектор: i-е число результата = строка i, поэлементно умноженная на x и сложенная: (Ax)<sub>i</sub> = Σ<sub>j</sub> a<sub>ij</sub>x<sub>j</sub>.</td></tr>
+  <tr><td>Aᵀ, uᵀ</td><td>«A транспонированная»</td><td>Строки ↔ столбцы. uᵀ — вектор, положенный набок (строка), поэтому uᵀKu — одно число.</td></tr>
+  <tr><td>A⁻¹, I</td><td>«обратная», «единичная»</td><td>A·A⁻¹ = I (единицы на диагонали). В лабе обратную не считаем — решаем систему.</td></tr>
+  <tr><td>‖v‖</td><td>«норма v»</td><td>Длина вектора: √(v₁² + … + v<sub>n</sub>²). ‖A‖ — во сколько раз A максимум растягивает вектор.</td></tr>
+  <tr><td>‖Ax − b‖</td><td>«невязка»</td><td>Насколько подставленный x не удовлетворяет уравнениям. 0 — решение точное.</td></tr>
+  <tr><td>λ</td><td>«лямбда»</td><td>Собственное число: Av = λv — матрица не поворачивает вектор v, только растягивает в λ раз.</td></tr>
+  <tr><td>σ<sub>max</sub>, σ<sub>min</sub></td><td>«сигма»</td><td>Сингулярные числа: самое сильное и самое слабое растяжение матрицей. Для SPD это λ<sub>max</sub>, λ<sub>min</sub>.</td></tr>
+  <tr><td>ρ(B)</td><td>«ро»</td><td>Спектральный радиус: самое большое |λ| матрицы B. Во сколько раз ошибка уменьшается за шаг итерации.</td></tr>
+  <tr><td>ν(A)</td><td>«ню»</td><td>Число обусловленности σ<sub>max</sub>/σ<sub>min</sub>: во сколько раз матрица может раздуть относительную ошибку.</td></tr>
+  <tr><td>ε</td><td>«эпсилон»</td><td>Какое-то маленькое число. Машинное ε ≈ 2.2·10⁻¹⁶ — точность float64 (≈16 цифр).</td></tr>
+  <tr><td>f′(x), ∂F<sub>i</sub>/∂q<sub>j</sub></td><td>«эф штрих», «частная производная»</td><td>Наклон: насколько меняется F<sub>i</sub>, если чуть-чуть сдвинуть q<sub>j</sub>, а остальное не трогать.</td></tr>
+  <tr><td>J</td><td>«якобиан»</td><td>Матрица из всех частных производных: J<sub>ij</sub> = ∂F<sub>i</sub>/∂q<sub>j</sub>. Двумерная «производная».</td></tr>
+  <tr><td>Δq</td><td>«дельта ку»</td><td>Приращение: на сколько поправить q.</td></tr>
+  <tr><td>u̇, ü</td><td>«у с точкой», «с двумя»</td><td>Скорость и ускорение (точка = производная по времени).</td></tr>
+  <tr><td>det</td><td>«определитель»</td><td>det A = 0 ⇔ матрица вырождена: система не имеет единственного решения.</td></tr>
+  <tr><td>O(n³)</td><td>«о большое от n в кубе»</td><td>Время растёт как n³: увеличил n вдвое — работы в 8 раз больше.</td></tr>
+  <tr><td>≈, ∼, ∝</td><td>«примерно», «порядка», «пропорционально»</td><td>∝ 1/T² значит: T вдвое больше — величина вчетверо меньше.</td></tr>
+  <tr><td>⇒, ⇔</td><td>«следует», «тогда и только тогда»</td><td>ρ &lt; 1 ⇔ сходится: верно в обе стороны.</td></tr>
+  <tr><td><b>1</b></td><td>«вектор единиц»</td><td>(1, 1, …, 1): все площадки сдвинуты одинаково.</td></tr>
+  <tr><td>SPD</td><td>«симметричная положительно определённая»</td><td>A = Aᵀ и xᵀAx &gt; 0 для любого x ≠ 0. Такая у нас K при k₀ &gt; 0.</td></tr>
+ </table></div>
+
+ <h3>Остальные формулы лабы — словами</h3>
+ <p class="m" style="font-size:15px">Цвет кусочка в формуле совпадает с цветом его объяснения. Открой ту, на которой застрял.</p>
+ <div id="fwList">
+  <details class="qa"><summary><span>Ku = f — то же уравнение, только для всех площадок сразу</span></summary><div class="a">
+   $${\color{#58c4dd}K}\,{\color{#f4d35e}u}={\color{#ff6b6b}f}$$
+   <p><b class="b">K</b> — матрица жёсткости 25×25 (известна, собрана из k₀ и k<sub>c</sub>). <b class="y">u</b> — 25 прогибов (неизвестны). <b class="r">f</b> — 25 сил (известны). Строка i этого равенства — уравнение площадки i из разбора выше.</p>
+  </div></details>
+  <details class="qa"><summary><span>Mü + Cu̇ + Ku = f — откуда берётся MuJoCo в А3</span></summary><div class="a">
+   $${\color{#f78fb3}M}{\color{#f4d35e}\ddot u}+{\color{#ff9f43}C}{\color{#f4d35e}\dot u}+Ku=f$$
+   <p>Второй закон Ньютона «масса × ускорение = сумма сил» для всех площадок. <b class="p" style="color:var(--pink)">M</b> — массы (0.15 кг), <b class="y">ü</b> — ускорения, <b class="o">C</b> — трение-демпфирование (0.6), <b class="y">u̇</b> — скорости.</p>
+   <p>Когда решётка успокоилась, скорость и ускорение равны 0 — остаётся <b>Ku = f</b>. Поэтому симуляция в А3 приходит ровно в решение Гаусса. Колебания гаснут как e<sup>−ct/2m</sup> = e<sup>−2t</sup>.</p>
+  </div></details>
+  <details class="qa"><summary><span>mᵢ = aᵢₖ / aₖₖ — множитель в методе Гаусса</span></summary><div class="a">
+   $${\color{#58c4dd}m_i}=\frac{a_{ik}}{{\color{#f4d35e}a_{kk}}},\qquad \text{строка}_i\leftarrow\text{строка}_i-{\color{#58c4dd}m_i}\cdot\text{строка}_k$$
+   <p>k — номер текущего шага (столбца). <b class="y">a<sub>kk</sub></b> — главный (ведущий) элемент. <b class="b">m<sub>i</sub></b> — сколько раз вычесть строку k из строки i, чтобы под главным элементом появился ноль.</p>
+   <p>Если a<sub>kk</sub> крошечный, m огромный, и округления раздуваются. Поэтому главным берём самый большой по модулю элемент столбца — тогда |m| ≤ 1.</p>
+  </div></details>
+  <details class="qa"><summary><span>xᵢ = (bᵢ − Σ uᵢⱼxⱼ) / uᵢᵢ — обратный ход</span></summary><div class="a">
+   $$x_i=\frac{b_i-{\color{#7bd389}\sum_{j>i}u_{ij}x_j}}{{\color{#f4d35e}u_{ii}}}$$
+   <p>После Гаусса матрица треугольная: в последней строке одно неизвестное, находим его сразу. Идём снизу вверх: <b class="g">Σ<sub>j&gt;i</sub></b> — вклад уже найденных x, перенесённый вправо; делим на <b class="y">диагональ</b>.</p>
+  </div></details>
+  <details class="qa"><summary><span>PA = LU, Ly = Pb, Ux = y — LU-разложение</span></summary><div class="a">
+   $${\color{#f78fb3}P}A={\color{#58c4dd}L}{\color{#f4d35e}U},\qquad {\color{#58c4dd}L}y={\color{#f78fb3}P}b,\qquad {\color{#f4d35e}U}x=y$$
+   <p><b style="color:var(--pink)">P</b> — какие строки переставили. <b class="b">L</b> — нижняя треугольная, единицы на диагонали, под ней множители m. <b class="y">U</b> — верхняя треугольная, то, что остаётся после Гаусса.</p>
+   <p>Зачем: разложение один раз — O(n³). Каждая новая правая часть b — два треугольных решения по O(n²): <b>Ly = Pb</b> сверху вниз, <b>Ux = y</b> снизу вверх. В А4.2 двенадцать нагрузок — один раз разложили, двенадцать раз дёшево решили.</p>
+  </div></details>
+  <details class="qa"><summary><span>A = LLᵀ, Lⱼⱼ = √(…) — Холецкий</span></summary><div class="a">
+   $$A=LL^\top,\qquad L_{jj}=\sqrt{{\color{#f4d35e}a_{jj}}-{\color{#ff9f43}\sum_{k\lt j}L_{jk}^2}}$$
+   <p>Для симметричной матрицы хватает одного треугольника L: U = Lᵀ, поэтому работы вдвое меньше (n³/3). Под корнем — <b class="y">диагональ</b> минус то, что <b class="o">уже израсходовали</b> предыдущие столбцы. У SPD-матрицы это всегда > 0. Если ≤ 0 — матрица не SPD, метод отказывает.</p>
+  </div></details>
+  <details class="qa"><summary><span>xᵢ⁽ᵏ⁺¹⁾ = (bᵢ − Σ aᵢⱼxⱼ⁽ᵏ⁾) / aᵢᵢ — метод Якоби</span></summary><div class="a">
+   $${\color{#f4d35e}x_i^{(k+1)}}=\frac{b_i-\sum_{j\ne i}a_{ij}{\color{#ff9f43}x_j^{(k)}}}{a_{ii}}$$
+   <p>Читается: «<b class="y">новое x<sub>i</sub></b> = (правая часть минус вклад остальных неизвестных, взятых <b class="o">со старого шага</b>) делить на диагональ». (k) — номер шага, не степень.</p>
+   <p>Это кнопка «Отпустить площадку i» из разбора выше, только для всех площадок одновременно. Для решётки: u<sub>i</sub><sup>new</sup> = (f<sub>i</sub> + k<sub>c</sub>Σu<sub>j</sub>) / (k₀ + |N(i)|k<sub>c</sub>). <b>Зейдель</b> — то же, но уже обновлённых соседей берёт сразу новыми.</p>
+  </div></details>
+  <details class="qa"><summary><span>e⁽ᵏ⁺¹⁾ = B e⁽ᵏ⁾, ρ(B) &lt; 1 — почему итерации сходятся</span></summary><div class="a">
+   $${\color{#ff6b6b}e^{(k+1)}}={\color{#58c4dd}B}\,{\color{#ff6b6b}e^{(k)}}\;\Rightarrow\;\|e^{(k)}\|\sim{\color{#f4d35e}\rho(B)}^k,\qquad \text{шагов}\approx\frac{\ln(1/\text{tol})}{\ln(1/\rho)}$$
+   <p><b class="r">e</b> — ошибка (текущий x минус точное решение). <b class="b">B</b> — матрица итераций: каждый шаг умножает ошибку на B. <b class="y">ρ</b> — самый большой |λ| у B: какая доля ошибки остаётся за шаг в худшем случае. ρ = 0.9 — остаётся 90 %, ρ ≥ 1 — ошибка не уменьшается.</p>
+   <p>На решётке ρ<sub>Зейделя</sub> = ρ<sub>Якоби</sub>², поэтому шагов вдвое меньше: 179 → 89.</p>
+  </div></details>
+  <details class="qa"><summary><span>‖Ax − b‖ ≤ atol + rtol·‖b‖ — когда останавливаться</span></summary><div class="a">
+   $${\color{#ff6b6b}\|Ax-b\|}\le{\color{#7bd389}\text{atol}}+{\color{#58c4dd}\text{rtol}}\,\|b\|$$
+   <p>Стоп, когда <b class="r">невязка</b> (длина вектора «насколько уравнения не выполнены») стала меньше допуска. <b class="b">rtol</b> — относительный: «в rtol раз меньше, чем сама правая часть». <b class="g">atol</b> — абсолютный, спасает при b = 0, где относительный допуск был бы 0.</p>
+  </div></details>
+  <details class="qa"><summary><span>ν = σmax/σmin и оценка ошибки — обусловленность</span></summary><div class="a">
+   $$\nu(A)=\frac{\sigma_{\max}}{\sigma_{\min}},\qquad \frac{\|\tilde x-x\|}{\|x\|}\le{\color{#ff9f43}\nu(A)}\cdot\frac{\|A\tilde x-b\|}{\|b\|}$$
+   <p>Слева — <b>относительная ошибка</b> ответа x̃, справа — <b>относительная невязка</b>, умноженная на <b class="o">ν</b>. Маленькая невязка не гарантирует маленькую ошибку, если ν большое. Практическое правило: из 16 цифр теряется ≈ log₁₀ν. У K ν ≈ 20 — теряем ~1 цифру; у Гильберта n = 12 ν ≈ 10¹⁶ — теряем все.</p>
+  </div></details>
+  <details class="qa"><summary><span>uᵀKu = k₀Σu² + k_cΣ(uᵢ−uⱼ)² — почему K положительно определена</span></summary><div class="a">
+   $$u^\top K u={\color{#7bd389}k_0\sum_i u_i^2}+{\color{#58c4dd}k_c\sum_{(i,j)\in E}(u_i-u_j)^2}$$
+   <p>uᵀKu — одно число, удвоенная энергия всех пружин. <b class="g">Первая сумма</b> — энергия опор, <b class="b">вторая</b> — энергия связей (E — все пары соседей). Квадраты не бывают отрицательными, поэтому сумма ≥ 0. При k₀ > 0 она равна 0 только если все u = 0 — значит, K SPD.</p>
+   <p>При k₀ = 0 и u = (1, …, 1) все разности нулевые — энергия 0 при ненулевом u. Значит, K·1 = 0 и K вырождена.</p>
+  </div></details>
+  <details class="qa"><summary><span>λ = k₀ + k_c(μₐ + μ_b) — спектр K</span></summary><div class="a">
+   $$\lambda_{ab}={\color{#7bd389}k_0}+{\color{#58c4dd}k_c}(\mu_a+\mu_b),\quad \mu_a=2-2\cos\frac{\pi a}{5},\quad \nu(K)=\frac{k_0+7.24\,k_c}{k_0}$$
+   <p>λ — собственные числа K, по одному на каждую «моду» (форму прогиба). a, b = 0…4 — сколько полуволн вдоль строк и столбцов. При a = b = 0 все площадки опускаются одинаково: связи не растянуты, работает только <b class="g">k₀</b>, это λ<sub>min</sub> = k₀. Самая жёсткая мода — шахматный узор (a = b = 4), там μ = 3.62.</p>
+   <p>ν = λ<sub>max</sub>/λ<sub>min</sub> зависит только от k<sub>c</sub>/k₀: при k₀ = 15, k<sub>c</sub> = 40 получается 20.3. Чем меньше k₀, тем хуже обусловленность и тем больше шагов у Якоби.</p>
+  </div></details>
+  <details class="qa"><summary><span>x − f(x)/f′(x) — Ньютон в 1D</span></summary><div class="a">
+   $$x_{k+1}=x_k-\frac{{\color{#ff6b6b}f(x_k)}}{{\color{#58c4dd}f'(x_k)}}$$
+   <p>Проводим касательную в текущей точке: <b class="r">f(x<sub>k</sub>)</b> — высота, <b class="b">f′(x<sub>k</sub>)</b> — наклон. Высота делить на наклон = на сколько сдвинуться, чтобы касательная дошла до нуля.</p>
+  </div></details>
+  <details class="qa"><summary><span>J·Δq = −F — Ньютон для руки (блок Б)</span></summary><div class="a">
+   $${\color{#58c4dd}J(q_k)}\,{\color{#f4d35e}\Delta q}=-{\color{#ff6b6b}F(q_k)},\qquad q_{k+1}=q_k+{\color{#f4d35e}\Delta q},\qquad \det J=l_1l_2\sin q_2$$
+   <p>q = (q₁, q₂) — углы суставов (неизвестные). <b class="r">F(q) = p(q) − p*</b> — промах: на сколько кончик руки не долетает до цели, вектор из 2 чисел. <b class="b">J</b> — матрица 2×2: J<sub>ij</sub> — насколько сдвинется кончик по оси i, если чуть повернуть сустав j. <b class="y">Δq</b> — поправка углов, находим нашим <code>gauss</code>.</p>
+   <p>det J = 0 при sin q₂ = 0: рука полностью вытянута или сложена. Тогда J вырождена, шаг не определён — это полосы «singular» на карте.</p>
+  </div></details>
+ </div>
+</div>
+</section>
+
+<section class="band" id="grid">
+<div class="wrap">
+ <h2>Матрица K — это закон Гука, записанный для всех площадок сразу</h2>
+ <div class="two">
+  <div>
+   <div class="fig" style="aspect-ratio:1/1;min-height:0;max-width:520px"><canvas id="kmap"></canvas></div>
+   <p class="cap">Матрица 25×25 для текущих k₀, k_c из рисунка сверху. Наведи (или нажми) на клетку.</p>
+  </div>
+  <div>
+   <p>Площадка i может двигаться только вверх-вниз. На неё действуют: опора (пружина k₀ к полу), связи с соседями (пружины k_c) и внешняя сила. Равновесие:</p>
+   $$k_0u_i+\sum_{j\in N(i)}k_c\,(u_i-u_j)=f_i$$
+   <p class="cap" style="margin-top:-4px">Непонятно, что за что отвечает? Эта формула разобрана по буквам с живой картинкой в разделе <a href="#read">«Как читать формулу»</a>.</p>
+   <p>Раскрой скобки — получишь строку матрицы: на диагонали \(k_0+|N(i)|\,k_c\), у соседей \(-k_c\), остальное ноль. У угла 2 соседа, у края 3, внутри 4.</p>
+   <div class="step" id="kinfo">Наведи на клетку матрицы.</div>
+   <div id="kmini" style="height:120px"></div>
+   <h3>Почему K симметрична и положительно определена</h3>
+   <p><b>Симметрия:</b> связь i–j толкает i и j с одинаковой силой (третий закон Ньютона), поэтому \(K_{ij}=K_{ji}=-k_c\).</p>
+   <p><b>SPD:</b> \(\tfrac12 u^\top K u\) — энергия пружин: $$u^\top Ku=k_0\sum_i u_i^2+k_c\!\!\sum_{(i,j)\in E}\!(u_i-u_j)^2>0$$ при любом u ≠ 0, если k₀ > 0. При k₀ = 0 сдвиг всех площадок на одно и то же (u = 1) ничего не растягивает: энергия 0, значит K·1 = 0 и K вырождена.</p>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band" id="gauss">
+<div class="wrap">
+ <h2>Гаусс и LU — один и тот же алгоритм; LU просто не выбрасывает множители</h2>
+ <p class="lead">Жми «Шаг». Жёлтый — выбор главного элемента, розовый — перестановка строк, синий — множители, которые Гаусс выбрасывает, а LU записывает в L.</p>
+ <div class="ctl">
+  <button id="gPrev">← Назад</button><button id="gNext" class="on">Шаг →</button><button id="gReset">Сначала</button>
+  <label><input type="checkbox" id="gPiv" checked> выбор главного элемента</label>
+ </div>
+ <div class="ctl" id="gPresets"></div>
+ <div class="step" id="gText"></div>
+ <div class="scroll"><div class="mxs" id="gMx"></div></div>
+ <div class="two" style="margin-top:6px">
+  <div>
+   <h3>Что запомнить</h3>
+   <p><b>Прямой ход:</b> для каждого столбца k ищем строку с самым большим |a_ik| (ниже диагонали), меняем строки, затем из каждой строки i ниже вычитаем строку k, умноженную на \(m_i=a_{ik}/a_{kk}\). Получается верхнетреугольная U.</p>
+   <p><b>Обратный ход:</b> снизу вверх \(x_i=(b_i-\sum_{j>i}u_{ij}x_j)/u_{ii}\).</p>
+   <p><b>LU:</b> множители \(m_i\) складываем в L под единичной диагональю, перестановки — в P. Итог: \(PA=LU\). Новое b решается двумя треугольными ходами: \(Ly=Pb\), затем \(Ux=y\).</p>
+  </div>
+  <div>
+   <h3>Почему при перестановке трогаем уже заполненную часть L</h3>
+   <p>Множитель «приклеен» к уравнению: \(m\) из строки 2 говорит, сколько раз уравнение 1 вычли <i>из этого уравнения</i>. Когда на шаге k уравнения k и p меняются местами, их прошлые множители (столбцы L левее k) должны переехать вместе с ними. Диагональ (единицы) и ещё пустую часть не трогаем. В коде: <code>L[[k, p], :k] = L[[p, k], :k]</code>. Пресет «A_test» показывает это на шаге 2.</p>
+   <p class="note bl">Выключи галочку и запусти A_test или A_pivot: на нулевом ведущем элементе метод без выбора просто не может поделить.</p>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band" id="eps">
+<div class="wrap">
+ <h2>Маленький ведущий элемент хуже нуля: он тихо портит ответ</h2>
+ <div class="two r">
+  <div>
+   <p>Система \(\begin{pmatrix}\varepsilon&1\\1&1\end{pmatrix}x=\begin{pmatrix}1\\2\end{pmatrix}\), точный ответ ≈ (1, 1). Без выбора главного делим на ε: множитель \(m=1/\varepsilon\) огромный, и при вычитании \(1-10^{17}\) единица просто исчезает в округлении — 16 значащих цифр float64 не вмещают обе величины.</p>
+   <div class="ctl"><label>ε = 10^−<input type="range" id="eE" min="1" max="20" step="1" value="8"><output id="eEo"></output></label></div>
+   <div class="scroll"><table class="t" id="eTab"></table></div>
+   <p class="note">С выбором главного мы ставим наверх строку с 1, множитель становится \(m=\varepsilon\le 1\), ничего не раздувается. Правило: частичный выбор гарантирует \(|m_i|\le1\).</p>
+  </div>
+  <div>
+   <div class="fig" style="height:340px"><svg id="eplot"></svg></div>
+   <p class="cap">Относительная ошибка (считается прямо в браузере, тот же float64, что у numpy). <span class="r">Красная</span> — без выбора: ошибка ≈ 10⁻¹⁶/ε. <span class="g">Зелёная</span> — с выбором: машинная точность всегда.</p>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band" id="cost">
+<div class="wrap">
+ <h2>Разложить один раз — выгодно, когда правых частей много</h2>
+ <div class="two">
+  <div>
+   <div class="ctl">
+    <label>n <input type="range" id="cN" min="1" max="3.5" step="0.05" value="2"><output id="cNo"></output></label>
+    <label>правых частей m <input type="range" id="cM" min="1" max="100" step="1" value="12"><output id="cMo"></output></label>
+   </div>
+   <div class="bars" id="cBars"></div>
+   <p class="cap">Число операций (умножений+сложений), порядок величин. Разложение ~n³, каждый треугольный ход ~n².</p>
+  </div>
+  <div>
+   <table class="t">
+    <tr><th>Метод</th><th>Разложение</th><th>Каждое новое b</th></tr>
+    <tr><td>Гаусс</td><td>—</td><td class="n">⅔n³ заново</td></tr>
+    <tr><td>LU (PA=LU)</td><td class="n">⅔n³ один раз</td><td class="n">2n²</td></tr>
+    <tr><td>Холецкий (A=LLᵀ)</td><td class="n">⅓n³ один раз</td><td class="n">2n²</td></tr>
+   </table>
+   <h3>Из вашего А4.2 (n = 100, 12 нагрузок)</h3>
+   <div class="bars" id="cLab"></div>
+   <p>Холецкий вдвое дешевле LU: он строит один треугольник и пользуется симметрией (\(L^\top\) — это и есть «U»), и ему не нужен выбор главного — у SPD-матрицы ведущие элементы не бывают опасно малыми.</p>
+   <p class="note bl">А4.1: время Гаусса при n 25→100→400: 0.20 → 0.76 → 20.7 мс. Теория обещает ×64 при удвоении стороны (n ×4, n³ ×64), а вышло ×4 и ×27: на маленьких n время съедают накладные расходы Python-цикла, а не арифметика.</p>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band" id="chol">
+<div class="wrap">
+ <h2>Холецкий работает, только если xᵀAx — чаша</h2>
+ <div class="two r">
+  <div>
+   <p>Положительная определённость = график \(q(x)=x^\top Ax\) — чаша вверх (линии уровня — эллипсы). Если это седло (гиперболы), под корнем в Холецком рано или поздно окажется отрицательное число.</p>
+   <div class="ctl">
+    <label>a <input type="range" id="sa" min="-1" max="3" step="0.05" value="2"><output id="sao"></output></label>
+    <label>b <input type="range" id="sb" min="-2" max="2" step="0.05" value="0.8"><output id="sbo"></output></label>
+    <label>c <input type="range" id="sc" min="-1" max="3" step="0.05" value="1"><output id="sco"></output></label>
+   </div>
+   <div class="ctl"><button data-s="2,0.8,1">SPD</button><button data-s="1,0.98,1">почти вырожденная</button><button data-s="1,1.5,1">седло</button><button data-s="1,1,1">k₀ = 0 в миниатюре</button></div>
+   <div class="step" id="sText"></div>
+   <p>Формулы: \(L_{jj}=\sqrt{a_{jj}-\sum_{k\lt j}L_{jk}^2}\), \(L_{ij}=\big(a_{ij}-\sum_{k\lt j}L_{ik}L_{jk}\big)/L_{jj}\). Отказ = подкоренное ≤ 0 = матрица не SPD (или численно вырождена, как HᵀH при n = 12). Наш код ещё отдельно проверяет симметрию.</p>
+  </div>
+  <div>
+   <div class="fig" style="aspect-ratio:1/1;min-height:0"><canvas id="schol"></canvas></div>
+   <p class="cap">Матрица \(A=\begin{pmatrix}a&b\\b&c\end{pmatrix}\). <span class="b">Синее</span> — q > 0, <span class="r">красное</span> — q < 0, линии — уровни q. Жёлтые оси — собственные векторы.</p>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band" id="iter">
+<div class="wrap">
+ <h2>Якоби прыгает по диагонали, Зейдель — лесенкой</h2>
+ <p class="lead">Система 2×2 — это две прямые, решение — их пересечение. Каждое уравнение решаем относительно «своей» переменной. Нажми на поле, чтобы выбрать старт.</p>
+ <div class="two">
+  <div>
+   <div class="fig" style="height:clamp(320px,42vw,440px)"><canvas id="jc"></canvas></div>
+   <div class="legend"><span><i style="background:var(--blue)"></i>уравнение 1: 2x + s·y = b₁</span><span><i style="background:var(--green)"></i>уравнение 2: t·x + 2y = b₂</span><span><i style="background:var(--yellow)"></i>Якоби</span><span><i style="background:var(--pink)"></i>Зейдель</span></div>
+  </div>
+  <div>
+   <div class="ctl">
+    <label>s <input type="range" id="js" min="-3" max="3" step="0.1" value="1"><output id="jso"></output></label>
+    <label>t <input type="range" id="jt" min="-3" max="3" step="0.1" value="1.2"><output id="jto"></output></label>
+   </div>
+   <div class="ctl"><button id="jPlay" class="on">▶ Пуск</button><button id="jStep">Шаг</button><button id="jRes">Сначала</button></div>
+   <div class="kpis"><div class="kpi"><b id="jrJ">—</b><span>ρ Якоби</span></div><div class="kpi"><b id="jrS">—</b><span>ρ Зейделя = ρ²</span></div><div class="kpi"><b id="jk">0</b><span>шаг</span></div></div>
+   <div class="fig" style="height:170px;min-height:170px"><svg id="jres"></svg></div>
+   <p class="cap">Невязка ‖Ax − b‖ по шагам, лог-шкала: прямая линия = ошибка умножается на ρ каждый шаг.</p>
+  </div>
+ </div>
+ <div class="two" style="margin-top:4px">
+  <div>
+   <h3>Формулы</h3>
+   <p><b>Якоби:</b> \(x_i^{(k+1)}=\big(b_i-\sum_{j\ne i}a_{ij}x_j^{(k)}\big)/a_{ii}\) — все компоненты по <i>старому</i> вектору (одновременно). В коде: <code>x = x + (b − A@x)/diag</code>.</p>
+   <p><b>Зейдель:</b> то же, но для j < i берём <i>уже новые</i> \(x_j^{(k+1)}\). Поэтому цикл по i последовательный.</p>
+   <p><b>Почему сходится:</b> ошибка \(e^{(k+1)}=B\,e^{(k)}\), где B — матрица итераций. Значит \(\|e^{(k)}\|\sim\rho(B)^k\): сходится ⇔ \(\rho(B)<1\). Шагов ≈ \(\ln(1/\text{tol})/\ln(1/\rho)\).</p>
+  </div>
+  <div>
+   <h3>Когда сходится</h3>
+   <p>Достаточно строгого <b>диагонального преобладания</b> (|a_ii| > сумма модулей остальных в строке) — для обоих методов. Для <b>SPD</b> гарантированно сходится Зейдель; Якоби — нет (пример 3×3 из А5 с λ = 0.1, 0.1, 2.8 расходится). Подвигай s·t за 4: ρ_Якоби = √|st|/2 станет > 1.</p>
+   <p class="note">В лабе: ρ_Якоби(K) = 0.896, ρ_Зейделя = 0.803 = 0.896². Поэтому Зейдель ровно вдвое быстрее по шагам: <b>179 → 89</b>. Это точное свойство «согласованно упорядоченных» матриц (сетка + построчная нумерация). По времени Зейдель медленнее — у него Python-цикл по компонентам.</p>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band" id="cond">
+<div class="wrap">
+ <h2>Обусловленность — во сколько раз система может раздуть ошибку в данных</h2>
+ <div class="two">
+  <div>
+   <div class="fig" style="height:clamp(320px,40vw,420px)"><canvas id="cc"></canvas></div>
+   <p class="cap">Две почти параллельные прямые. Правую часть b трясём шумом радиуса 0.02 (маленький <span class="y">жёлтый</span> круг) — решения разлетаются <span class="b">эллипсом</span>, вытянутым в ν(A) раз.</p>
+  </div>
+  <div>
+   <div class="ctl"><label>угол между прямыми <input type="range" id="cd" min="0" max="3.5" step="0.05" value="1"><output id="cdo"></output></label></div>
+   <div class="kpis"><div class="kpi"><b id="cK">—</b><span>ν(A) = σmax/σmin</span></div><div class="kpi"><b id="cL">—</b><span>длина эллипса / радиус шума</span></div></div>
+   <p>\(\nu(A)=\|A\|\,\|A^{-1}\|=\sigma_{\max}/\sigma_{\min}\) (для SPD \(=\lambda_{\max}/\lambda_{\min}\)). Главная оценка:</p>
+   $$\frac{\|x-x_*\|}{\|x_*\|}\le\nu(A)\,\frac{\|r\|}{\|b\|},\qquad r=Ax-b$$
+   <p>Читается так: относительная ошибка ≤ ν × относительная невязка. Правило большого пальца: из 16 цифр float64 теряем ≈ log₁₀ν.</p>
+  </div>
+ </div>
+ <h3>Гильберт: невязка 10⁻¹⁷, а ответ неверен (А5)</h3>
+ <p>Каждая полоска — 16 цифр ответа: <span class="g">зелёные</span> верны (по ошибке Гаусса из вашей таблицы), <span class="r">красные</span> — мусор. Справа ν(H). Предсказание «16 − log₁₀ν» совпадает с опытом почти идеально.</p>
+ <div id="hil"></div>
+ <div class="two" style="margin-top:8px">
+  <p><b>Почему невязка врёт:</b> у почти вырожденной матрицы есть «мягкое» направление v с крошечным σ. Сдвиг x вдоль v почти не меняет Ax, поэтому невязка маленькая, а x уехал далеко. H₁₂: невязка 2·10⁻¹⁷, ошибка 0.13, ν = 1.7·10¹⁶.</p>
+  <p><b>HᵀH:</b> сингулярные числа возводятся в квадрат, поэтому \(\nu(H^\top H)=\nu(H)^2\). Для n = 5 это уже 2.3·10¹¹; для n = 7 Гаусс и LU честно сообщили «вырождена», а Холецкий вернул ответ с ошибкой 0.82; при n = 12 отказали все три. Отказ здесь — правильная диагностика, а не баг.</p>
+ </div>
+</div>
+</section>
+
+<section class="band" id="k0">
+<div class="wrap">
+ <h2>k₀ двигает весь спектр K — и с ним итерации, прогиб, чувствительность</h2>
+ <div class="two">
+  <div>
+   <div class="fig" style="height:250px;min-height:250px"><canvas id="spec"></canvas></div>
+   <p class="cap">25 собственных значений K на лог-оси: \(\lambda=k_0+k_c(\mu_a+\mu_b)\), где \(\mu=2-2\cos(\pi a/5)\). Самое маленькое — всегда ровно k₀.</p>
+   <div class="ctl"><label>k₀ <input type="range" id="sk0" min="0" max="7" step="1" value="5"><output id="sk0o"></output></label></div>
+   <div class="kpis">
+    <div class="kpi"><b id="sCond">—</b><span>ν(K)</span></div>
+    <div class="kpi"><b id="sJ">—</b><span>шагов Якоби</span></div>
+    <div class="kpi"><b id="sS">—</b><span>шагов Зейделя</span></div>
+    <div class="kpi"><b id="sD">—</b><span>макс. прогиб</span></div>
+   </div>
+   <p class="cap">Шаги посчитаны прямо сейчас в браузере тем же алгоритмом и критерием (rtol 10⁻⁹), что в лабе. Связан с ползунком k₀ наверху.</p>
+  </div>
+  <div>
+   <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px" id="modes"></div>
+   <p><b>Мягкая мода</b> — все площадки вместе (вектор из единиц): связи не растягиваются, держит только опора, λ = k₀. <b>Жёсткая мода</b> — шахматка: каждая связь растянута максимально, λ ≈ k₀ + 7.24k_c.</p>
+   <p>Поэтому \(\nu(K)=\frac{k_0+7.24k_c}{k_0}\). Отсюда два вывода, которые любят спрашивать:</p>
+   <p><b>Размер почти не важен.</b> Ограничение ν ≤ (k₀+8k_c)/k₀ = 22.3 не зависит от n: 5×5 → 20.3, 20×20 → 22.2. Поэтому шаги Якоби 179 → 193 → 197.</p>
+   <p><b>k₀ ↓ в 10 раз ⇒ ν ↑ ≈ в 10 раз ⇒ шаги ↑ ≈ в 10 раз</b> (Якоби 179 → 1676). А прогиб растёт только в 3.7 раза (73.9 → 273 мм): в 1/k₀ растёт лишь «общий сдвиг», а локальную вмятину держат связи k_c.</p>
+   <div class="note">Чувствительность (А4.4): возмущение силы вдоль мягкой моды усиливается сильнее всего, вдоль жёсткой — слабее. Но усиление упирается в 5, а не в ν = 1931: при малом k₀ само решение почти целиком лежит в мягкой моде, и отношение стремится к ‖f‖/(f·e)=√25 = 5. ν — это худший случай, а не обещание.</div>
+   <p><b>k₀ = 0 (А4.5):</b> λmin = 0, ранг 24. K·1 = 0 ⇒ \(\mathbf1^\top f=0\) — равновесие возможно только если Σf = 0 (сумма сил ноль, иначе решётка улетает — включи «k₀ = 0» в самом верху). Если Σf = 0, решений бесконечно много: u + c·1. Наш Гаусс падает на последнем столбце (ведущий 2·10⁻¹⁴ < порога) — это правильно.</p>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band" id="newton">
+<div class="wrap">
+ <h2>Ньютон: заменить кривую касательной и прыгнуть в её ноль</h2>
+ <div class="two">
+  <div>
+   <div class="fig" style="height:clamp(300px,36vw,380px)"><canvas id="nc"></canvas></div>
+   <div class="ctl"><label>старт x₀ <input type="range" id="nx" min="-3" max="2.5" step="0.01" value="-2.5"><output id="nxo"></output></label></div>
+   <div class="ctl"><button data-x="-2.5">x₀ = −2.5: сходится</button><button data-x="0">x₀ = 0: цикл 0↔1</button><button data-x="0.82">x₀ = 0.82: f′ ≈ 0</button></div>
+  </div>
+  <div>
+   <p>Функция \(f(x)=x^3-2x+2\). Рядом с точкой линеаризуем: \(f(x_k+\Delta)\approx f(x_k)+f'(x_k)\Delta=0\) ⇒ \(\Delta=-f(x_k)/f'(x_k)\).</p>
+   <div class="hist" id="nhist"></div>
+   <p style="margin-top:12px"><b>Квадратичная сходимость:</b> \(e_{k+1}\approx Ce_k^2\) — число верных цифр удваивается. <b>Локальная:</b> работает только рядом с корнем. Издалека касательная врёт: старт 0 зацикливается, у ямки f′ ≈ 0 шаг улетает.</p>
+   <p>В 2D всё то же, только \(f'\) — это матрица Якоби J, а деление — решение СЛАУ:</p>
+   $$J(q_k)\,\Delta q=-F(q_k),\qquad q_{k+1}=q_k+\Delta q$$
+   <p>Обратную матрицу не считаем — решаем систему нашим <code>gauss</code>.</p>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band" id="arm">
+<div class="wrap">
+ <h2>Рука-манипулятор: Ньютон ищет углы, карта показывает, откуда он доходит</h2>
+ <p class="lead">Слева нажми, куда тянуться. Справа — каждый пиксель = старт (q₁, q₂); цвет = к какому решению пришёл Ньютон. Нажми на карту, чтобы запустить руку с этого старта.</p>
+ <div class="ctl">
+  <button data-t="0.5,0.9">цель Б2 (0.5, 0.9)</button><button data-t="1,0.5">недостижимая (1.0, 0.5)</button><button data-t="0.78993,0.54536">у границы, ε = 10⁻³</button>
+  <label><input type="checkbox" id="aLS" checked> демпфирование (шаг пополам)</label>
+  <label><input type="checkbox" id="aHi"> карта 80×80</label>
+  <button id="aPlay" class="on">▶ Анимировать</button>
+ </div>
+ <div class="two" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+  <div>
+   <div class="fig" style="aspect-ratio:1/1;min-height:0"><canvas id="ac"></canvas></div>
+   <p class="cap">Серый круг — рабочая зона (|p − подвес| ≤ l₁ + l₂ = 1.4). Призрачные руки — два ответа: локоть q₂ > 0 и q₂ < 0. <span class="y">Эллипс</span> у кисти — куда может двинуться кисть при |Δq| = 1: он сплющивается у сингулярности.</p>
+  </div>
+  <div>
+   <div class="fig" style="aspect-ratio:1/1;min-height:0"><canvas id="bm"></canvas></div>
+   <div class="legend"><span><i style="background:#58c4dd"></i>пришёл в q₂ > 0</span><span><i style="background:#ff9f43"></i>в q₂ < 0</span><span><i style="background:#000;border:1px solid #555"></i>J вырожден</span><span><i style="background:#5b6470"></i>лимит шагов</span><span><i style="background:#7a2e3a"></i>шаг не найден</span></div>
+   <p class="cap" id="bmStat"></p>
+  </div>
+ </div>
+ <div class="two">
+  <div>
+   <div class="kpis"><div class="kpi"><b id="aSt">—</b><span>статус</span></div><div class="kpi"><b id="aIt">—</b><span>итераций</span></div><div class="kpi"><b id="aDet">—</b><span>det J = l₁l₂ sin q₂</span></div><div class="kpi"><b id="aCo">—</b><span>cond(J)</span></div></div>
+   <div class="hist" id="ahist"></div>
+  </div>
+  <div>
+   <p><b>det J = l₁l₂ sin q₂</b> — площадь параллелограмма из столбцов J (скоростей кисти от каждого сустава). При q₂ = 0 (рука вытянута) и q₂ = π (сложена) столбцы параллельны: кисть может двигаться только поперёк руки, по радиусу — никак. J вырожден, шаг Ньютона не определён. Это две чёрные строки на карте: 80 стартов из 1600.</p>
+   <p><b>Без демпфирования</b> ещё 360 стартов (40×40) упираются в лимит: полный шаг перелетает корень. Демпфирование делит шаг пополам, пока невязка не уменьшится, и чинит это.</p>
+   <p><b>Недостижимая цель</b> ≠ плохой старт: при |p* − подвес| = 1.562 > 1.4 решения нет вообще, невязка никогда не опустится ниже 1.562 − 1.4 = 0.162 м, из любого старта. Плохой старт — цель достижима, но конкретно отсюда не дошли.</p>
+   <p><b>У границы</b> корень почти кратный: cond(J) ↑, итераций больше, решение чувствительно (ε = 10⁻⁶: сдвиг цели на 1 мкм → углы на 1.1 мрад). При ε = 0 сходимость становится линейной (20 итераций).</p>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band" id="traj">
+<div class="wrap">
+ <h2>Б3: итоговая ошибка = ошибка IK + интерполяции + слежения</h2>
+ <div class="two">
+  <div>
+   <div class="fig" style="height:clamp(300px,36vw,380px)"><canvas id="tc"></canvas></div>
+   <div class="ctl"><label>узлов на обход <input type="range" id="tN" min="6" max="360" step="1" value="12"><output id="tNo"></output></label></div>
+   <p class="cap"><span class="o">Розовая</span> — заданная восьмёрка. Белые точки — узлы, где Ньютон решил IK. <span class="g">Зелёная</span> — что получится, если между узлами линейно интерполировать <i>углы</i> (как <code>reference_at</code>). Посчитано честно, без преувеличения.</p>
+   <div class="kpis"><div class="kpi"><b id="tE">—</b><span>макс. ошибка интерполяции</span></div><div class="kpi"><b id="tI">—</b><span>макс. итераций Ньютона в узле</span></div></div>
+  </div>
+  <div>
+   <p><b>1. Ошибка IK</b> \(\|p(q_{\text{зад}})-p_*\|\) в узлах — ~10⁻⁹ м, её задаёт <code>tol</code> Ньютона. Старт в каждом узле = решение прошлого, поэтому хватает ≤ 3 итераций и ветвь не перескакивает.</p>
+   <p><b>2. Интерполяция</b> — между узлами кисть идёт по хорде в пространстве углов: ошибка ∝ h² (h — шаг между узлами). Вдвое реже узлы ⇒ ×4. Проверь ползунком: 360 узлов → 0.033 мм, 180 → 0.13, 90 → 0.53, 60 → 1.19.</p>
+   <p><b>3. Слежение</b> — физика: PD-регулятор компенсирует гравитацию, но не инерцию (нет \(M(q)\ddot q_{\text{зад}}\)), поэтому отстаёт тем сильнее, чем больше ускорения, а они ∝ 1/T². Это главный вклад.</p>
+   <h3>Ваши результаты</h3>
+   <div class="bars" id="tLab"></div>
+   <p class="cap">T 12 → 3 с: слежение ×13.6 (ожидали ×16 по 1/T²). T 12 → 6: интерполяция ×4, слежение ×3.75.</p>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band" id="code">
+<div class="wrap">
+ <h2>Код: что говорить про каждую строку</h2>
+ <p class="lead">Выдержки из <code>Lab1_A.ipynb</code>. Жёлтые строки — те, про которые спросят.</p>
+ <h3>gauss — прямой ход с выбором главного</h3>
+ <div class="two">
+<pre><span class="n">1</span> A, b = _system(A, b)            <span class="c"># копии во float</span>
+<span class="n">2</span> tol = n * eps * np.abs(A).max()
+  for k in range(n):
+<span class="h"><span class="n">3</span>     p = k + np.argmax(np.abs(A[k:, k]))</span>
+<span class="h"><span class="n">4</span>     if abs(A[p, k]) &lt;= tol: raise LinAlgError</span>
+      if p != k:
+<span class="n">5</span>         A[[k, p]] = A[[p, k]]; b[[k, p]] = b[[p, k]]
+<span class="h"><span class="n">6</span>     m = A[k+1:, k] / A[k, k]</span>
+<span class="h"><span class="n">7</span>     A[k+1:, k:] -= np.outer(m, A[k, k:])</span>
+      b[k+1:] -= m * b[k]
+  for i in range(n-1, -1, -1):
+<span class="n">8</span>     x[i] = (b[i] - A[i, i+1:] @ x[i+1:]) / A[i, i]</pre>
+  <ol class="ex">
+   <li><b>Копия + float:</b> вход не портится (требование), а целочисленная матрица не будет молча округлять деления.</li>
+   <li><b>Порог относительно масштаба</b>, не <code>== 0</code>: из-за округлений точного нуля почти не бывает (свободная решётка дала 2·10⁻¹⁴).</li>
+   <li><b>Выбор главного:</b> строка с максимальным |a_ik| в столбце k, начиная с диагонали.</li>
+   <li><b>Диагностика вырожденности</b> — бросаем ошибку, как <code>np.linalg.solve</code>.</li>
+   <li>Переставляем уравнения целиком — в A и в b.</li>
+   <li>Множители для всех строк ниже разом (векторно), |m| ≤ 1.</li>
+   <li><b>Внешнее произведение</b> = вычесть m_i × строку k из каждой строки i одним действием. Это и есть O(n³): n шагов по (n−k)² операций.</li>
+   <li>Обратный ход снизу вверх, O(n²).</li>
+  </ol>
+ </div>
+ <h3>lu_factor и cholesky_factor — главное отличие</h3>
+ <div class="two">
+<pre><span class="c"># LU: то же, но множители сохраняем</span>
+if p != k:
+    U[[k, p]] = U[[p, k]]; P[[k, p]] = P[[p, k]]
+<span class="h">    L[[k, p], :k] = L[[p, k], :k]   <span class="c"># старые множители едут с уравнениями</span></span>
+<span class="h">L[k+1:, k] = U[k+1:, k] / U[k, k]   <span class="c"># множители → в L</span></span>
+U[k+1:, k+1:] -= np.outer(L[k+1:, k], U[k, k+1:])
+
+<span class="c"># Холецкий: столбец за столбцом</span>
+<span class="h">d = A[j, j] - L[j, :j] @ L[j, :j]</span>
+<span class="h">if not np.isfinite(d) or d &lt;= 0: raise   <span class="c"># не SPD</span></span>
+L[j, j] = np.sqrt(d)
+L[j+1:, j] = (A[j+1:, j] - L[j+1:, :j] @ L[j, :j]) / L[j, j]</pre>
+  <div>
+   <p><b>Решение по LU:</b> <code>lu_solve</code> = <code>backward(U, forward(L, P @ b))</code>. P применяем к b, потому что переставляли уравнения.</p>
+   <p><b>Холецкий:</b> проверяем знак d, а не «d > большого порога» — иначе отвергли бы SPD-матрицы Гильберта, которые ещё можно разложить. Порог у треугольных решателей при этом есть.</p>
+   <p><b>Почему Холецкий без выбора главного:</b> для SPD все d > 0 и \(|L_{ij}|\le\sqrt{a_{ii}}\), рост элементов ограничен — переставлять не нужно (и нельзя: перестановка строк сломала бы симметрию).</p>
+  </div>
+ </div>
+ <h3>Итерации: Якоби и Зейдель в одной функции</h3>
+ <div class="two">
+<pre>threshold = atol + rtol * norm(b)
+for k in range(max_iter + 1):
+<span class="h">    residual = norm(A @ x - b)          <span class="c"># считаем ДО шага</span></span>
+    residuals.append(residual)           <span class="c"># история с начальной</span>
+    if residual &lt;= threshold: return x, residuals
+    if k == max_iter: break
+    if method == "jacobi":
+<span class="h">        x = x + (b - A @ x) / diagonal   <span class="c"># всё по старому x</span></span>
+    else:
+        for i in range(n):
+<span class="h">            x[i] = (b[i] - A[i,:i] @ x[:i] - A[i,i+1:] @ x[i+1:]) / diagonal[i]</span>
+raise RuntimeError("лимит / NaN")</pre>
+  <div>
+   <p><b>Критерий:</b> \(\|Ax-b\|\le\text{atol}+\text{rtol}\|b\|\). atol спасает при b = 0.</p>
+   <p><b>Шагов = len(residuals) − 1</b>, потому что первая запись — невязка старта. Если старт уже точный — 0 шагов.</p>
+   <p><b>Якоби</b> одной векторной строкой: x + D⁻¹(b − Ax) — это и есть формула Якоби, переписанная.</p>
+   <p><b>Зейдель:</b> <code>x[:i]</code> — уже обновлённые на этом шаге, <code>x[i+1:]</code> — ещё старые. Обновление на месте.</p>
+   <p><b>Отказы:</b> лимит итераций и NaN/Inf → RuntimeError с невязкой и порогом в тексте (расходящийся Якоби на [[1,2],[2,1]]).</p>
+  </div>
+ </div>
+ <h3>Ньютон для руки (ik_diagnostics)</h3>
+ <div class="two">
+<pre>while True:
+    if residual[-1] &lt;= tol: status = "converged"; break
+    if iterations &gt;= max_iter: break
+    J = jacobian(q)
+<span class="h">    if cond(J) &gt; 1e12: status = "singular"; break</span>
+<span class="h">    dq = solve_linear(J, -F)              <span class="c"># gauss из А1</span></span>
+    alpha = 1.0
+<span class="h">    while norm(endpoint(q + alpha*dq) - target) &gt;= r_old:</span>
+        alpha /= 2                        <span class="c"># демпфирование</span>
+        if alpha &lt; 1e-10: status = "no_step"; break
+    q = q + alpha * dq</pre>
+  <div>
+   <p><b>Аналитический якобиан</b> проверен конечными разностями (центральная разность, h = 10⁻⁶), а <code>endpoint</code> — по положению кисти в MuJoCo.</p>
+   <p><b>Статусы:</b> converged / max_iter (недостижимая цель, перелёты) / singular (q₂ ≈ 0 или π) / no_step (даже крошечный шаг не уменьшает невязку — мы в «ямке» невязки, типично для недостижимой цели).</p>
+   <p><b>inverse_kinematics</b> возвращает <code>(q, iterations)</code> или бросает RuntimeError. <code>q0</code> копируется, не меняется.</p>
+  </div>
+ </div>
+</div>
+</section>
+
+<section class="band" id="qa">
+<div class="wrap">
+ <h2>Вопросы защиты: сначала ответь вслух, потом открой</h2>
+ <p class="prog" id="qaProg"></p>
+ <div id="qaList"></div>
+</div>
+</section>
+
+<section class="band" id="nums">
+<div class="wrap">
+ <h2>Шпаргалка чисел вашего прогона</h2>
+ <div class="scroll"><table class="t">
+  <tr><th>Что</th><th>Значение</th><th>Почему так</th></tr>
+  <tr><td>Решётка 5×5, k₀ = 15, k_c = 40, F = 8 Н в центре</td><td class="n">n = 25, ν(K) = 20.3, λmin = 15</td><td>λmin = k₀ (мягкая мода)</td></tr>
+  <tr><td>Макс. прогиб</td><td class="n">73.9 мм</td><td>решение Ku = f</td></tr>
+  <tr><td>Невязка прямых методов</td><td class="n">~3·10⁻¹⁵ Н</td><td>машинная точность × ν</td></tr>
+  <tr><td>Якоби / Зейдель (5×5)</td><td class="n">179 / 89 шагов</td><td>ρ_З = ρ_Я² ⇒ вдвое</td></tr>
+  <tr><td>Решётки 5/10/20: Якоби; Зейдель</td><td class="n">179/193/197; 89/97/100</td><td>ν ограничено 22.3 при k₀ > 0</td></tr>
+  <tr><td>Гаусс 5/10/20 (n = 25/100/400)</td><td class="n">0.20 / 0.76 / 20.7 мс</td><td>O(n³) + накладные Python</td></tr>
+  <tr><td>12 нагрузок n = 100: Гаусс×12 / LU / Холецкий</td><td class="n">9.2 / 2.6 / 2.2 мс</td><td>разложение один раз</td></tr>
+  <tr><td>Старт: ноль / случайный / близкий (Якоби)</td><td class="n">179 / 195 / 111</td><td>скорость задаёт ρ, старт — начальную ошибку</td></tr>
+  <tr><td>k₀ = 150 / 15 / 1.5 / 0.15: ν</td><td class="n">2.93 / 20.3 / 194 / 1931</td><td>(k₀ + 7.24k_c)/k₀</td></tr>
+  <tr><td>… шаги Якоби; Зейделя</td><td class="n">27/179/1676/16632; 15/89/825/8187</td><td>∝ ν</td></tr>
+  <tr><td>… прогиб</td><td class="n">27.9 / 73.9 / 273 / 2194 мм</td><td>общий сдвиг ∝ 1/k₀</td></tr>
+  <tr><td>k₀ = 0: ранг</td><td class="n">24 из 25</td><td>ядро = вектор единиц; нужно Σf = 0</td></tr>
+  <tr><td>MuJoCo после 6 с</td><td class="n">2.67·10⁻⁶ отн.</td><td>затухание e^(−c t/2m) = e^(−2t)</td></tr>
+  <tr><td>Гильберт n = 5/7/9/12: ν</td><td class="n">4.8·10⁵ / 4.8·10⁸ / 4.9·10¹¹ / 1.7·10¹⁶</td><td>растёт ~ e^(3.5n)</td></tr>
+  <tr><td>… ошибка Гаусса</td><td class="n">1.3·10⁻¹¹ / 7.4·10⁻⁹ / 5.4·10⁻⁶ / 0.13</td><td>≈ ν · 10⁻¹⁶</td></tr>
+  <tr><td>BᵀB + αI, n = 500: Якоби / Зейдель</td><td class="n">10 / 6 шагов (α ≈ 20.5)</td><td>сильное диаг. преобладание</td></tr>
+  <tr><td>Ньютон, невязки у корня</td><td class="n">1.8·10⁻¹ → 1.7·10⁻² → 2.5·10⁻⁴ → 5.6·10⁻⁸</td><td>квадратичная, C ≈ 1</td></tr>
+  <tr><td>Карта 40×40, цель (0.5, 0.9)</td><td class="n">1520 ок / 80 singular</td><td>q₂ = 0 и −π</td></tr>
+  <tr><td>… без демпфирования</td><td class="n">1160 ок / 80 / 360 max_iter</td><td>перелёт полного шага</td></tr>
+  <tr><td>Два решения Б2 (q₁, q₂)</td><td class="n">(−0.273, 1.663), (1.390, −1.663)</td><td>локоть ±</td></tr>
+  <tr><td>Недостижимая (1.0, 0.5)</td><td class="n">невязка ≥ 0.162 м</td><td>1.562 − 1.4</td></tr>
+  <tr><td>Б3, T = 12/6/3 с: слежение макс.</td><td class="n">0.81 / 3.03 / 10.9 мм</td><td>∝ 1/T²</td></tr>
+ </table></div>
+</div>
+</section>
+
+<script>
+/* ---------- общие помощники ---------- */
+var CL={bg:'#12151a',panel:'#191d24',ink:'#e9ecef',mute:'#a0a9b3',line:'#2c323c',blue:'#58c4dd',yellow:'#f4d35e',red:'#ff6b6b',green:'#7bd389',orange:'#ff9f43',pink:'#f78fb3'};
+var SUPS={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':''};
+function sci(x,d){d=d==null?2:d;if(x===0)return '0';if(!isFinite(x))return '∞';var a=Math.abs(x);if(a>=1e-3&&a<1e5)return String(+x.toPrecision(d+1));var p=x.toExponential(d).split('e');return p[0]+'·10'+String(+p[1]).split('').map(function(c){return SUPS[c];}).join('');}
+function $(id){return document.getElementById(id);}
+function canvasFit(cv){var r=cv.getBoundingClientRect(),dp=window.devicePixelRatio||1;var w=Math.max(1,Math.round(r.width*dp)),h=Math.max(1,Math.round(r.height*dp));if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}var g=cv.getContext('2d');g.setTransform(dp,0,0,dp,0,0);return {g:g,W:r.width,H:r.height};}
+function onResize(el,fn){var ro=new ResizeObserver(function(){fn();});ro.observe(el);return ro;}
+function gaussSolve(A0,b0){var n=b0.length,A=A0.map(function(r){return r.slice();}),b=b0.slice(),mx=0,i,j,k;for(i=0;i<n;i++)for(j=0;j<n;j++)mx=Math.max(mx,Math.abs(A[i][j]));var tol=n*2.220446049250313e-16*mx;
+ for(k=0;k<n;k++){var p=k;for(i=k+1;i<n;i++)if(Math.abs(A[i][k])>Math.abs(A[p][k]))p=i;if(Math.abs(A[p][k])<=tol)throw new Error('вырождена');if(p!==k){var t=A[k];A[k]=A[p];A[p]=t;t=b[k];b[k]=b[p];b[p]=t;}
+  for(i=k+1;i<n;i++){var m=A[i][k]/A[k][k];if(m===0)continue;for(j=k;j<n;j++)A[i][j]-=m*A[k][j];b[i]-=m*b[k];}}
+ var x=new Array(n).fill(0);for(i=n-1;i>=0;i--){var s=b[i];for(j=i+1;j<n;j++)s-=A[i][j]*x[j];x[i]=s/A[i][i];}return x;}
+function norm(v){var s=0;for(var i=0;i<v.length;i++)s+=v[i]*v[i];return Math.sqrt(s);}
+var REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- общая решётка ---------- */
+var SIDE=5,NN=25,SP=0.22,MASS=0.15,DAMP=0.6,K0S=[0,0.15,0.5,1.5,5,15,50,150];
+var G={k0:15,kc:40,F:8,mult:new Array(25).fill(0),subs:[]};G.mult[12]=1;
+var NB=[];(function(){for(var r=0;r<SIDE;r++)for(var c=0;c<SIDE;c++){var i=r*SIDE+c,a=[];if(c>0)a.push(i-1);if(c<SIDE-1)a.push(i+1);if(r>0)a.push(i-SIDE);if(r<SIDE-1)a.push(i+SIDE);NB.push(a);}})();
+function buildK(k0,kc){var K=[];for(var i=0;i<NN;i++){var row=new Array(NN).fill(0);row[i]=k0+NB[i].length*kc;NB[i].forEach(function(j){row[j]=-kc;});K.push(row);}return K;}
+function loadVec(){return G.mult.map(function(m){return m*G.F;});}
+function lamMax(k0,kc){return k0+kc*2*(2+2*Math.cos(Math.PI/SIDE));}
+function staticSol(){var f=loadVec(),K=buildK(G.k0,G.kc);if(G.k0>0)return gaussSolve(K,f);var s=f.reduce(function(a,b){return a+b;},0);if(Math.abs(s)>1e-9)return null;
+ var Kr=K.slice(1).map(function(r){return r.slice(1);});var ur=gaussSolve(Kr,f.slice(1));var u=[0].concat(ur);var mean=u.reduce(function(a,b){return a+b;},0)/NN;return u.map(function(v){return v-mean;});}
+function setG(p){for(var k in p)G[k]=p[k];G.subs.forEach(function(f){try{f();}catch(e){console.error(e);}});}
+</script>
+
+<script>
+/* ---------- HERO: живая решётка ---------- */
+try{(function(){
+var cv=$('hero'),svg=$('herr');var u=new Float64Array(NN),v=new Float64Array(NN),t=0,ustar=null,log=[],dims=null,visible=true;
+function reset(){u.fill(0);v.fill(0);t=0;log=[];}
+function recompute(){try{ustar=staticSol();}catch(e){ustar=null;}
+ $('hk0o').textContent=G.k0+' Н/м';$('hkco').textContent=G.kc+' Н/м';$('hFo').textContent=G.F+' Н';
+ $('hk0').value=K0S.indexOf(G.k0);$('hkc').value=G.kc;$('hF').value=G.F;
+ $('hDef').textContent=ustar?(Math.max.apply(null,ustar.map(Math.abs))*1000).toFixed(1)+' мм':'нет';
+ $('hCond').textContent=G.k0>0?sci(lamMax(G.k0,G.kc)/G.k0,2):'∞';
+ var s=loadVec().reduce(function(a,b){return a+b;},0);
+ $('hMsg').innerHTML=G.k0>0?'Ошибка физики относительно СЛАУ падает экспоненциально, ≈ e^(−2t): все моды затухают с одной скоростью c/2m = 0.6/(2·0.15) = 2 с⁻¹. За 6 с — до ~10⁻⁶, как в А3 (2.67·10⁻⁶).':
+  (Math.abs(s)>1e-9?'<span class="r">k₀ = 0 и Σf = '+s.toFixed(1)+' Н ≠ 0: равновесия нет.</span> Опоры нет, суммарная сила тянет всю решётку вниз бесконечно. СЛАУ несовместна, красных точек нет. Нажми «Уравновесить нагрузку».':
+  '<span class="g">k₀ = 0, Σf = 0:</span> равновесие есть, но не единственное — любое u* + c·1 тоже решение. Красные точки — одно из них (среднее = 0).');}
+function geom(){var r=canvasFit(cv);var W=r.W,H=r.H;var S=Math.min(W/2.05,(H-90)/1.6);return {g:r.g,W:W,H:H,S:S,cx:W/2,cy:68+0.55*S};}
+function proj(x,y,z,d){return [d.cx+(x-y)*0.866*d.S,d.cy+(x+y)*0.5*d.S+z*d.S];}
+function cz(z){return 0.3*Math.tanh(z/0.3);}
+function draw(){var d=dims||(dims=geom());var g=d.g;g.clearRect(0,0,d.W,d.H);
+ var order=[];for(var i=0;i<NN;i++)order.push(i);var XY=order.map(function(i){var r=Math.floor(i/SIDE),c=i%SIDE;return [(c-2)*SP,(r-2)*SP];});
+ order.sort(function(a,b){return (XY[a][0]+XY[a][1])-(XY[b][0]+XY[b][1]);});
+ var h=SP*0.42,f=loadVec();
+ order.forEach(function(i){var x=XY[i][0],y=XY[i][1],z=cz(u[i]);
+  if(G.k0>0){var top=proj(x,y,z,d),base=proj(x,y,0.5,d);g.strokeStyle='rgba(160,169,179,.35)';g.lineWidth=1.2;g.beginPath();var n=9;for(var k=0;k<=n;k++){var yy=top[1]+8+(base[1]-top[1]-8)*k/n;var xx=top[0]+(k%2?5:-5)*(k>0&&k<n?1:0);if(k===0)g.moveTo(top[0],top[1]+8);else g.lineTo(xx,yy);}g.stroke();g.fillStyle='rgba(160,169,179,.3)';g.fillRect(base[0]-7,base[1],14,3);}
+  var c1=proj(x-h,y-h,z,d),c2=proj(x+h,y-h,z,d),c3=proj(x+h,y+h,z,d),c4=proj(x-h,y+h,z,d),th=7;
+  var col=f[i]>0?CL.orange:(f[i]<0?CL.green:CL.blue);
+  g.fillStyle=f[i]>0?'#a8662a':(f[i]<0?'#4f8a5a':'#2f7f93');g.beginPath();g.moveTo(c4[0],c4[1]);g.lineTo(c3[0],c3[1]);g.lineTo(c3[0],c3[1]+th);g.lineTo(c4[0],c4[1]+th);g.closePath();g.fill();
+  g.fillStyle=f[i]>0?'#c97a33':(f[i]<0?'#5fa56b':'#3a9bb3');g.beginPath();g.moveTo(c2[0],c2[1]);g.lineTo(c3[0],c3[1]);g.lineTo(c3[0],c3[1]+th);g.lineTo(c2[0],c2[1]+th);g.closePath();g.fill();
+  g.fillStyle=col;g.beginPath();g.moveTo(c1[0],c1[1]);g.lineTo(c2[0],c2[1]);g.lineTo(c3[0],c3[1]);g.lineTo(c4[0],c4[1]);g.closePath();g.fill();
+  g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=1;g.beginPath();g.moveTo(c4[0],c4[1]);g.lineTo(c1[0],c1[1]);g.lineTo(c2[0],c2[1]);g.stroke();});
+ g.strokeStyle='rgba(233,236,239,.55)';g.lineWidth=2;
+ for(var i2=0;i2<NN;i2++)NB[i2].forEach(function(j){if(j<i2)return;var a=proj(XY[i2][0],XY[i2][1],cz(u[i2])-0.004,d),b=proj(XY[j][0],XY[j][1],cz(u[j])-0.004,d);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();});
+ if(ustar){g.fillStyle=CL.red;for(var i3=0;i3<NN;i3++){var p=proj(XY[i3][0],XY[i3][1],cz(ustar[i3])-0.03,d);g.beginPath();g.arc(p[0],p[1],4.5,0,7);g.fill();}}
+ for(var i4=0;i4<NN;i4++){if(!f[i4])continue;var p2=proj(XY[i4][0],XY[i4][1],cz(u[i4]),d),L=Math.min(60,18+Math.abs(f[i4])*2.5);g.strokeStyle=f[i4]>0?CL.orange:CL.green;g.fillStyle=g.strokeStyle;g.lineWidth=3;
+  if(f[i4]>0){g.beginPath();g.moveTo(p2[0],p2[1]-L-6);g.lineTo(p2[0],p2[1]-12);g.stroke();g.beginPath();g.moveTo(p2[0]-6,p2[1]-16);g.lineTo(p2[0]+6,p2[1]-16);g.lineTo(p2[0],p2[1]-6);g.fill();}
+  else{g.beginPath();g.moveTo(p2[0],p2[1]-8);g.lineTo(p2[0],p2[1]-L);g.stroke();g.beginPath();g.moveTo(p2[0]-6,p2[1]-L+4);g.lineTo(p2[0]+6,p2[1]-L+4);g.lineTo(p2[0],p2[1]-L-6);g.fill();}}
+ g.fillStyle=CL.mute;g.font='13px Golos Text, sans-serif';g.fillText('t = '+t.toFixed(1)+' с',12,22);}
+function drawErr(){var W=svg.clientWidth,H=svg.clientHeight;if(!W)return;var pad=34,x0=pad,x1=W-10,y0=10,y1=H-22,T=10;
+ var tmax=Math.max(T,t),tmin=tmax-T;function X(tt){return x0+(tt-tmin)/T*(x1-x0);}function Y(e){var l=Math.log10(Math.max(e,1e-12));return y0+(1-(l+10)/11)*(y1-y0);}
+ var s='';[1,1e-2,1e-4,1e-6,1e-8,1e-10].forEach(function(e){var y=Y(e);s+='<line x1="'+x0+'" x2="'+x1+'" y1="'+y+'" y2="'+y+'" stroke="'+CL.line+'"/><text x="'+(x0-4)+'" y="'+(y+4)+'" fill="'+CL.mute+'" font-size="11" text-anchor="end">'+sci(e,0)+'</text>';});
+ var pts=log.filter(function(q){return q[0]>=tmin;}).map(function(q){return X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1);}).join(' ');
+ s+='<polyline points="'+pts+'" fill="none" stroke="'+CL.red+'" stroke-width="2"/><text x="'+x1+'" y="'+(H-6)+'" fill="'+CL.mute+'" font-size="11" text-anchor="end">время, с (последние 10 с)</text>';svg.innerHTML=s;}
+function step(dt){var f=loadVec(),k0=G.k0,kc=G.kc;for(var i=0;i<NN;i++){var Ku=(k0+NB[i].length*kc)*u[i];for(var a=0;a<NB[i].length;a++)Ku-=kc*u[NB[i][a]];v[i]+=dt*(f[i]-Ku-DAMP*v[i])/MASS;}for(var j=0;j<NN;j++)u[j]+=dt*v[j];t+=dt;}
+function frame(){if(visible){for(var k=0;k<8;k++)step(0.002);
+  var mean=0;for(var i=0;i<NN;i++)mean+=u[i];mean/=NN;if(!ustar&&mean>0.9){reset();}
+  if(ustar){var e=0;for(var j=0;j<NN;j++)e+=(u[j]-ustar[j])*(u[j]-ustar[j]);e=Math.sqrt(e);log.push([t,e]);if(log.length>2000)log.shift();$('hErr').textContent=sci(e,1)+' м';}else $('hErr').textContent='—';
+  draw();drawErr();}requestAnimationFrame(frame);}
+new IntersectionObserver(function(es){visible=es[0].isIntersecting;}).observe(cv);
+onResize(cv,function(){dims=geom();draw();});onResize(svg,drawErr);
+cv.addEventListener('click',function(ev){var r=cv.getBoundingClientRect(),mx=ev.clientX-r.left,my=ev.clientY-r.top,d=dims||geom(),best=-1,bd=1e9;
+ for(var i=0;i<NN;i++){var rr=Math.floor(i/SIDE),c=i%SIDE,p=proj((c-2)*SP,(rr-2)*SP,cz(u[i]),d),dd=Math.hypot(p[0]-mx,p[1]-my);if(dd<bd){bd=dd;best=i;}}
+ if(bd<40){var m=G.mult.slice();m[best]=m[best]?0:1;setG({mult:m});}});
+$('hk0').addEventListener('input',function(){setG({k0:K0S[+this.value]});});
+$('hkc').addEventListener('input',function(){setG({kc:+this.value});});
+$('hF').addEventListener('input',function(){setG({F:+this.value});});
+$('hShake').onclick=function(){reset();};
+$('hLab').onclick=function(){var m=new Array(25).fill(0);m[12]=1;reset();setG({k0:15,kc:40,F:8,mult:m});};
+$('hFree').onclick=function(){reset();setG({k0:0});};
+$('hBal').onclick=function(){var m=G.mult.slice(),s=m.reduce(function(a,b){return a+b;},0);[0,4,20,24].forEach(function(i){m[i]-=s/4;});reset();setG({mult:m});};
+G.subs.push(recompute);recompute();requestAnimationFrame(frame);
+})();}catch(e){console.error('hero',e);}
+</script>
+
+<script>
+/* ---------- карта матрицы K ---------- */
+try{(function(){
+var cv=$('kmap'),hov=null;
+function draw(){var r=canvasFit(cv),g=r.g,W=r.W,pad=4,c=(W-2*pad)/NN,K=buildK(G.k0,G.kc),mx=G.k0+4*G.kc;g.clearRect(0,0,W,r.H);
+ for(var i=0;i<NN;i++)for(var j=0;j<NN;j++){var v=K[i][j];g.fillStyle=v>0?'rgba(244,211,94,'+(0.25+0.75*v/mx)+')':(v<0?'rgba(88,196,221,.85)':'#1f242c');g.fillRect(pad+j*c+0.5,pad+i*c+0.5,c-1,c-1);}
+ if(hov){g.strokeStyle='#fff';g.lineWidth=2;g.strokeRect(pad+hov[1]*c,pad+hov[0]*c,c,c);g.strokeStyle='rgba(255,255,255,.25)';g.lineWidth=1;g.strokeRect(pad,pad+hov[0]*c,W-2*pad,c);}}
+function info(i,j){var K=buildK(G.k0,G.kc),v=K[i][j],deg=NB[i].length,t;
+ if(i===j)t='<b>K['+i+']['+i+'] = k₀ + '+deg+'·k_c = '+G.k0+' + '+deg+'·'+G.kc+' = <span class="y">'+v+'</span></b><br>Диагональ: у узла '+i+' '+deg+' соседа(ей). Сдвинь его на 1 м — опора и '+deg+' связи тянут назад суммарно с силой '+v+' Н.';
+ else if(v)t='<b>K['+i+']['+j+'] = −k_c = <span class="b">'+v+'</span></b><br>Узлы '+i+' и '+j+' — соседи. Если опустить узел '+j+' на 1 м, связь потянет узел '+i+' вниз с силой '+G.kc+' Н. Симметрично: K['+j+']['+i+'] тоже '+v+'.';
+ else t='<b>K['+i+']['+j+'] = 0</b><br>Узлы '+i+' и '+j+' не связаны пружиной напрямую. Матрица почти вся из нулей — разреженная (у каждой строки ≤ 5 ненулей).';
+ $('kinfo').innerHTML=t;
+ var s='<svg viewBox="0 0 200 120" style="width:200px;height:120px" role="img" aria-label="Положение узлов на решётке">';
+ for(var a=0;a<NN;a++){var x=20+(a%5)*40,y=12+Math.floor(a/5)*24;NB[a].forEach(function(b){if(b>a){var x2=20+(b%5)*40,y2=12+Math.floor(b/5)*24;s+='<line x1="'+x+'" y1="'+y+'" x2="'+x2+'" y2="'+y2+'" stroke="'+((a===i&&b===j)||(a===j&&b===i)?CL.blue:CL.line)+'" stroke-width="'+((a===i&&b===j)||(a===j&&b===i)?4:2)+'"/>';}});}
+ for(var a2=0;a2<NN;a2++){var x3=20+(a2%5)*40,y3=12+Math.floor(a2/5)*24;s+='<circle cx="'+x3+'" cy="'+y3+'" r="'+(a2===i||a2===j?8:5)+'" fill="'+(a2===i?CL.yellow:(a2===j?CL.blue:CL.mute))+'"/>';}
+ $('kmini').innerHTML=s+'</svg>';}
+function pick(ev){var r=cv.getBoundingClientRect(),c=(r.width-8)/NN,j=Math.floor((ev.clientX-r.left-4)/c),i=Math.floor((ev.clientY-r.top-4)/c);if(i>=0&&j>=0&&i<NN&&j<NN){hov=[i,j];info(i,j);draw();}}
+cv.addEventListener('mousemove',pick);cv.addEventListener('click',pick);
+onResize(cv,draw);G.subs.push(function(){draw();if(hov)info(hov[0],hov[1]);});hov=[12,13];info(12,13);
+})();}catch(e){console.error('kmap',e);}
+</script>
+
+<script>
+/* ---------- Гаусс / LU пошагово ---------- */
+try{(function(){
+var PRE={'A_test 3×3':{A:[[4,2,1],[2,1,3],[1,5,2]],b:[3,9,-3]},'A_pivot 2×2':{A:[[0,2],[1,3]],b:[-4,-5]},'4×4 из учебника':{A:[[2,1,1,0],[4,3,3,1],[8,7,9,5],[6,7,9,8]],b:[4,11,29,30]}};
+var cur='A_test 3×3',steps=[],idx=0;
+function eye(n){var I=[];for(var i=0;i<n;i++){I.push(new Array(n).fill(0));I[i][i]=1;}return I;}
+function cp(M){return M.map(function(r){return r.slice();});}
+function f3(v){if(Math.abs(v)<1e-12)return '0';var s=String(+v.toFixed(3));return s.replace('-','−');}
+function build(){var A=cp(PRE[cur].A),b=PRE[cur].b.slice(),n=A.length,L=eye(n),P=eye(n),piv=$('gPiv').checked,S=[],x=null;
+ function snap(text,hi){S.push({U:cp(A),b:b.slice(),L:cp(L),P:cp(P),x:x?x.slice():null,text:text,hi:hi||{}});}
+ snap('Исходная система Ax = b. Слева P и L — пока единичные. Справа расширенная матрица [A | b]. Цель прямого хода — нули под диагональю.');
+ for(var k=0;k<n;k++){var p=k;if(piv){for(var i=k+1;i<n;i++)if(Math.abs(A[i][k])>Math.abs(A[p][k]))p=i;}
+  var cand=[];for(var i2=k;i2<n;i2++)cand.push(f3(A[i2][k]));
+  if(k===n-1){if(Math.abs(A[k][k])<1e-12){snap('Последний ведущий элемент = 0: матрица вырождена.',{col:k,piv:[k,k],fail:1});return S;}break;}
+  snap('Шаг '+(k+1)+'. Столбец '+(k+1)+': '+(piv?'среди строк '+(k+1)+'…'+n+' ищем максимальный |a| ('+cand.join(', ')+') → строка '+(p+1)+'.':'без выбора берём то, что стоит на диагонали: '+f3(A[k][k])+'.'),{col:k,piv:[p,k],from:k});
+  if(Math.abs(A[p][k])<1e-12){snap('Ведущий элемент = 0. Делить на него нельзя — '+(piv?'весь столбец нулевой, матрица вырождена.':'метод без выбора главного здесь ломается. Включи галочку.'),{col:k,piv:[p,k],fail:1});return S;}
+  if(p!==k){var t=A[k];A[k]=A[p];A[p]=t;t=b[k];b[k]=b[p];b[p]=t;t=P[k];P[k]=P[p];P[p]=t;for(var j=0;j<k;j++){t=L[k][j];L[k][j]=L[p][j];L[p][j]=t;}
+   snap('Меняем строки '+(k+1)+' и '+(p+1)+' — в A, в b и в P.'+(k>0?' В L переставляются уже заполненные множители (левее столбца '+(k+1)+'): они относятся к переехавшим уравнениям.':''),{swap:[k,p],lsw:k>0?[k,p,k]:null});}
+  var ms=[];for(var i3=k+1;i3<n;i3++){L[i3][k]=A[i3][k]/A[k][k];ms.push('m'+(i3+1)+' = '+f3(A[i3][k])+'/'+f3(A[k][k])+' = '+f3(L[i3][k]));}
+  snap('Множители: '+ms.join(';  ')+'. Гаусс их использует и забывает, LU записывает в столбец '+(k+1)+' матрицы L.',{mul:k,col:k,piv:[k,k]});
+  for(var i4=k+1;i4<n;i4++){var m=L[i4][k];for(var j2=k;j2<n;j2++)A[i4][j2]-=m*A[k][j2];A[i4][k]=0;b[i4]-=m*b[k];}
+  snap('Из каждой строки ниже вычли (множитель × строка '+(k+1)+'). Под диагональю в столбце '+(k+1)+' — нули.',{zero:k});}
+ x=new Array(n).fill(null);
+ for(var r=n-1;r>=0;r--){var s=b[r],terms=[];for(var c=r+1;c<n;c++){s-=A[r][c]*x[c];if(Math.abs(A[r][c])>1e-12)terms.push(f3(A[r][c])+'·'+f3(x[c]));}x[r]=s/A[r][r];
+  snap('Обратный ход: x'+(r+1)+' = ('+f3(b[r])+(terms.length?' − '+terms.join(' − '):'')+') / '+f3(A[r][r])+' = '+f3(x[r]),{xrow:r});}
+ snap('Готово: x = ('+x.map(f3).join(', ')+'). И заодно PA = LU: L хранит все множители, U — результат прямого хода. Для нового b достаточно двух треугольных ходов.',{done:1});
+ return S;}
+function tbl(M,cls,extra){var h='<table class="mx">';M.forEach(function(row,i){h+='<tr class="'+((cls.swr&&cls.swr.indexOf(i)>=0)?'sw':'')+'">';row.forEach(function(v,j){var c=cls.cell?cls.cell(i,j,v):'';h+='<td class="'+c+'">'+f3(v)+'</td>';});if(extra)h+=extra(i);h+='</tr>';});return h+'</table>';}
+function render(){var s=steps[idx],n=s.U.length,hi=s.hi;$('gText').innerHTML='<b>'+(idx+1)+'/'+steps.length+'.</b> '+s.text;
+ var sw=hi.swap||null;
+ var P=tbl(s.P,{swr:sw});
+ var L=tbl(s.L,{swr:hi.lsw?[hi.lsw[0],hi.lsw[1]]:null,cell:function(i,j){if(hi.mul===j&&i>j)return 'mul';if(i<j)return 'dim';return '';}});
+ var U=tbl(s.U,{swr:sw,cell:function(i,j,v){if(hi.piv&&hi.piv[0]===i&&hi.piv[1]===j)return 'piv';if(hi.col===j&&i>=(hi.from!=null?hi.from:j))return 'col';if(hi.zero!=null&&j===hi.zero&&i>hi.zero)return 'z';if(Math.abs(v)<1e-12&&i>j)return 'dim';return '';}},function(i){return '<td class="sep">'+f3(s.b[i])+'</td>'+(s.x?'<td class="'+(s.x[i]!=null?'x':'dim')+'">'+(s.x[i]!=null?'x'+(i+1)+' = '+f3(s.x[i]):'')+'</td>':'');});
+ $('gMx').innerHTML='<div class="mxw"><span>P (перестановки)</span>'+P+'</div><div class="mxw"><span>L (множители)</span>'+L+'</div><div class="mxw"><span>[ U | b ]</span>'+U+'</div>';
+ $('gPrev').disabled=idx===0;$('gNext').disabled=idx===steps.length-1;}
+function restart(){steps=build();idx=0;render();}
+$('gPresets').innerHTML=Object.keys(PRE).map(function(k){return '<button data-p="'+k+'">'+k+'</button>';}).join('');
+$('gPresets').addEventListener('click',function(e){var p=e.target.getAttribute('data-p');if(p){cur=p;restart();[].forEach.call(this.children,function(b){b.classList.toggle('on',b.getAttribute('data-p')===cur);});}});
+$('gNext').onclick=function(){if(idx<steps.length-1){idx++;render();}};$('gPrev').onclick=function(){if(idx>0){idx--;render();}};$('gReset').onclick=restart;$('gPiv').onchange=restart;
+$('gPresets').children[0].classList.add('on');restart();
+})();}catch(e){console.error('gauss',e);}
+</script>
+
+<script>
+/* ---------- ловушка ε ---------- */
+try{(function(){
+function solve(e,piv){var x1,x2;if(!piv){var m=1/e,a22=1-m,b2=2-m;x2=b2/a22;x1=(1-x2)/e;}else{var m2=e,a=1-m2,bb=1-2*m2;x2=bb/a;x1=2-x2;}
+ var t1=1/(1-e),t2=(1-2*e)/(1-e);return {x1:x1,x2:x2,err:Math.hypot(x1-t1,x2-t2)/Math.hypot(t1,t2)};}
+var svg=$('eplot');
+function plot(){var W=svg.clientWidth,H=svg.clientHeight;if(!W)return;var l=46,r=14,tp=14,bt=40,cur=+$('eE').value;
+ function X(k){return l+(k-1)/19*(W-l-r);}function Y(er){var v=Math.log10(Math.max(er,1e-17));return tp+(1-(v+17)/18)*(H-tp-bt);}
+ var s='';for(var p=-16;p<=0;p+=4){var y=Y(Math.pow(10,p));s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+y+'" y2="'+y+'" stroke="'+CL.line+'"/><text x="'+(l-6)+'" y="'+(y+4)+'" fill="'+CL.mute+'" font-size="12" text-anchor="end">'+sci(Math.pow(10,p),0)+'</text>';}
+ for(var k=1;k<=20;k+=(W<520?4:2))s+='<text x="'+X(k)+'" y="'+(H-bt+18)+'" fill="'+CL.mute+'" font-size="12" text-anchor="middle">'+sci(Math.pow(10,-k),0)+'</text>';
+ s+='<text x="'+(W-r)+'" y="'+(H-6)+'" fill="'+CL.mute+'" font-size="12" text-anchor="end">ε</text>';
+ [[false,CL.red],[true,CL.green]].forEach(function(o){var pts=[];for(var k=1;k<=20;k++)pts.push(X(k).toFixed(1)+','+Y(solve(Math.pow(10,-k),o[0]).err).toFixed(1));s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+o[1]+'" stroke-width="2.5"/>';});
+ var e=Math.pow(10,-cur);s+='<line x1="'+X(cur)+'" x2="'+X(cur)+'" y1="'+tp+'" y2="'+(H-bt)+'" stroke="'+CL.yellow+'" stroke-dasharray="4 4"/>';
+ [[false,CL.red],[true,CL.green]].forEach(function(o){s+='<circle cx="'+X(cur)+'" cy="'+Y(solve(e,o[0]).err)+'" r="6" fill="'+o[1]+'" stroke="'+CL.bg+'" stroke-width="2"/>';});
+ svg.innerHTML=s;}
+function upd(){var k=+$('eE').value,e=Math.pow(10,-k);$('eEo').textContent=k+'  (ε = '+sci(e,0)+')';var a=solve(e,false),b=solve(e,true);
+ function f(v){return Math.abs(v)<1e5?String(+v.toPrecision(10)):sci(v,3);}
+ $('eTab').innerHTML='<tr><th>Метод</th><th>x₁</th><th>x₂</th><th>отн. ошибка</th></tr><tr><td class="r">без выбора (m = 1/ε)</td><td class="n">'+f(a.x1)+'</td><td class="n">'+f(a.x2)+'</td><td class="n">'+sci(a.err,1)+'</td></tr><tr><td class="g">с выбором (m = ε)</td><td class="n">'+f(b.x1)+'</td><td class="n">'+f(b.x2)+'</td><td class="n">'+sci(b.err,1)+'</td></tr>';plot();}
+$('eE').addEventListener('input',upd);onResize(svg,plot);upd();
+})();}catch(e){console.error('eps',e);}
+</script>
+
+<script>
+/* ---------- цена разложения ---------- */
+try{(function(){
+function upd(){var n=Math.round(Math.pow(10,+$('cN').value)),m=+$('cM').value;$('cNo').textContent=n;$('cMo').textContent=m;
+ var rows=[['Гаусс × m',m*(2/3)*Math.pow(n,3),CL.red],['LU + m·2n²',(2/3)*Math.pow(n,3)+m*2*n*n,CL.blue],['Холецкий + m·2n²',(1/3)*Math.pow(n,3)+m*2*n*n,CL.green]],mx=rows[0][1];rows.forEach(function(r){mx=Math.max(mx,r[1]);});
+ $('cBars').innerHTML=rows.map(function(r){return '<div class="bar"><span>'+r[0]+'</span><i style="width:'+(100*r[1]/mx).toFixed(1)+'%;background:'+r[2]+'"></i><em>'+sci(r[1],1)+'</em></div>';}).join('')+'<p class="cap">LU быстрее Гаусса в '+(rows[0][1]/rows[1][1]).toFixed(1)+' раза, Холецкий — в '+(rows[0][1]/rows[2][1]).toFixed(1)+'. При m = 1 выигрыша нет: разложение и есть Гаусс.</p>';}
+['cN','cM'].forEach(function(id){$(id).addEventListener('input',upd);});upd();
+var lab=[['Гаусс × 12',9.23,0,CL.red],['LU',2.57,0.675,CL.blue],['Холецкий',2.18,0.368,CL.green]];
+$('cLab').innerHTML=lab.map(function(r){return '<div class="bar"><span>'+r[0]+'</span><i style="width:'+(100*r[1]/9.23).toFixed(1)+'%;background:'+r[3]+'"></i><em>'+r[1].toFixed(2)+' мс'+(r[2]?' (разлож. '+r[2].toFixed(2)+')':'')+'</em></div>';}).join('');
+})();}catch(e){console.error('cost',e);}
+</script>
+
+<script>
+/* ---------- Холецкий: чаша или седло ---------- */
+try{(function(){
+var cv=$('schol');
+function vals(){return [+$('sa').value,+$('sb').value,+$('sc').value];}
+function draw(){var r=canvasFit(cv),g=r.g,W=r.W,H=r.H,p=vals(),a=p[0],b=p[1],c=p[2],R=2.2,res=Math.max(2,Math.round(W/150));
+ for(var py=0;py<H;py+=res)for(var px=0;px<W;px+=res){var x=(px/W*2-1)*R,y=(1-py/H*2)*R,q=a*x*x+2*b*x*y+c*y*y,band=Math.abs(q/0.6-Math.round(q/0.6))<0.06;
+  var t=Math.min(1,Math.abs(q)/6);g.fillStyle=band?'rgba(233,236,239,.55)':(q>=0?'rgba(88,196,221,'+(0.12+0.6*t)+')':'rgba(255,107,107,'+(0.12+0.6*t)+')');g.fillRect(px,py,res,res);}
+ var tr=a+c,dt=a*c-b*b,disc=Math.sqrt(Math.max(0,tr*tr/4-dt)),l1=tr/2+disc,l2=tr/2-disc;
+ [[l1,b!==0?[l1-c,b]:(a>=c?[1,0]:[0,1])],[l2,b!==0?[l2-c,b]:(a>=c?[0,1]:[1,0])]].forEach(function(e){var v=e[1],nn=Math.hypot(v[0],v[1])||1;v=[v[0]/nn,v[1]/nn];g.strokeStyle=CL.yellow;g.lineWidth=2;g.setLineDash([6,5]);g.beginPath();g.moveTo(W/2-v[0]*W*0.48,H/2+v[1]*H*0.48);g.lineTo(W/2+v[0]*W*0.48,H/2-v[1]*H*0.48);g.stroke();g.setLineDash([]);
+  g.fillStyle=CL.yellow;g.font='14px Golos Text, sans-serif';g.lineWidth=4;g.strokeStyle=CL.bg;var tx=W/2+v[0]*W*0.36,ty=H/2-v[1]*H*0.36;g.strokeText('λ = '+e[0].toFixed(2),tx+6,ty-6);g.fillText('λ = '+e[0].toFixed(2),tx+6,ty-6);});
+ var txt='<b>A = [['+a+', '+b+'], ['+b+', '+c+']]</b>, λ = '+l1.toFixed(3)+', '+l2.toFixed(3)+'<br>';
+ if(a<=0)txt+='Шаг 1: L₁₁ = √a = √'+a+' — <span class="r">под корнем ≤ 0, отказ</span>: «неположительный квадрат диагонали 0». Матрица не SPD.';
+ else{var L11=Math.sqrt(a),L21=b/L11,d=c-L21*L21;txt+='Шаг 1: L₁₁ = √'+a+' = '+L11.toFixed(3)+'. L₂₁ = b/L₁₁ = '+L21.toFixed(3)+'.<br>Шаг 2: d = c − L₂₁² = '+c+' − '+(L21*L21).toFixed(3)+' = <b>'+d.toFixed(4)+'</b> = det A / a. ';
+  txt+=d>1e-12?'<span class="g">d > 0, L₂₂ = '+Math.sqrt(d).toFixed(3)+' — разложение есть, A = LLᵀ.</span>'+(l2/l1<0.05?' Но λmin/λmax = '+(l2/l1).toFixed(3)+': чаша почти желоб, ν = '+(l1/l2).toFixed(0)+'.':''):'<span class="r">d ≤ 0 — отказ: «неположительный квадрат диагонали 1». Это седло (или желоб, если d = 0).</span>';}
+ $('sText').innerHTML=txt;['sa','sb','sc'].forEach(function(id){$(id+'o').textContent=$(id).value;});}
+['sa','sb','sc'].forEach(function(id){$(id).addEventListener('input',draw);});
+document.querySelectorAll('[data-s]').forEach(function(bt){bt.onclick=function(){var v=this.getAttribute('data-s').split(',');$('sa').value=v[0];$('sb').value=v[1];$('sc').value=v[2];draw();};});
+onResize(cv,draw);
+})();}catch(e){console.error('chol',e);}
+</script>
+
+<script>
+/* ---------- Якоби и Зейдель в 2D ---------- */
+try{(function(){
+var cv=$('jc'),svg=$('jres'),x0=[-2.2,3.6],k=0,timer=null,MAXK=40;
+function sys(){var s=+$('js').value,t=+$('jt').value;return {s:s,t:t,b1:2+s,b2:t+2};}
+function paths(){var S=sys(),J=[x0.slice()],G=[x0.slice()],GS=[x0.slice()],rJ=[],rG=[];
+ function res(p){return Math.hypot(2*p[0]+S.s*p[1]-S.b1,S.t*p[0]+2*p[1]-S.b2);}
+ var p=x0.slice(),q=x0.slice();rJ.push(res(p));rG.push(res(q));
+ for(var i=0;i<MAXK;i++){var nx=(S.b1-S.s*p[1])/2,ny=(S.b2-S.t*p[0])/2;p=[nx,ny];J.push(p);rJ.push(res(p));
+  var gx=(S.b1-S.s*q[1])/2;GS.push([gx,q[1]]);var gy=(S.b2-S.t*gx)/2;q=[gx,gy];GS.push(q);G.push(q);rG.push(res(q));}
+ return {J:J,G:G,GS:GS,rJ:rJ,rG:rG,S:S};}
+function draw(){var r=canvasFit(cv),g=r.g,W=r.W,H=r.H,P=paths(),S=P.S,sc=Math.min(W,H)/9,cx=W/2-sc*0,cy=H/2;
+ function X(x){return cx+(x-1)*sc;}function Y(y){return cy-(y-1)*sc;}
+ g.clearRect(0,0,W,H);g.strokeStyle='#232832';g.lineWidth=1;for(var gx=-10;gx<=12;gx++){g.beginPath();g.moveTo(X(gx),0);g.lineTo(X(gx),H);g.stroke();g.beginPath();g.moveTo(0,Y(gx));g.lineTo(W,Y(gx));g.stroke();}
+ g.strokeStyle='#3a414c';g.beginPath();g.moveTo(X(0),0);g.lineTo(X(0),H);g.moveTo(0,Y(0));g.lineTo(W,Y(0));g.stroke();
+ function line(a,b,c,col){g.strokeStyle=col;g.lineWidth=2.5;g.beginPath();if(Math.abs(b)>1e-9){var xa=1-W/sc,xb=1+W/sc;g.moveTo(X(xa),Y((c-a*xa)/b));g.lineTo(X(xb),Y((c-a*xb)/b));}else{g.moveTo(X(c/a),0);g.lineTo(X(c/a),H);}g.stroke();}
+ line(2,S.s,S.b1,CL.blue);line(S.t,2,S.b2,CL.green);
+ function poly(pts,n,col){g.strokeStyle=col;g.lineWidth=2;g.beginPath();for(var i=0;i<=n&&i<pts.length;i++){var px=Math.max(-1e4,Math.min(1e4,X(pts[i][0]))),py=Math.max(-1e4,Math.min(1e4,Y(pts[i][1])));if(i)g.lineTo(px,py);else g.moveTo(px,py);}g.stroke();g.fillStyle=col;for(var j=1;j<=n&&j<pts.length;j++){g.beginPath();g.arc(X(pts[j][0]),Y(pts[j][1]),3,0,7);g.fill();}}
+ poly(P.GS,2*k,CL.pink);poly(P.J,k,CL.yellow);
+ g.fillStyle='#fff';g.beginPath();g.arc(X(x0[0]),Y(x0[1]),6,0,7);g.fill();g.fillStyle=CL.red;g.beginPath();g.arc(X(1),Y(1),5,0,7);g.fill();
+ g.font='14px Golos Text, sans-serif';g.lineWidth=4;g.strokeStyle=CL.bg;g.strokeText('старт',X(x0[0])+10,Y(x0[1])-8);g.fillStyle='#fff';g.fillText('старт',X(x0[0])+10,Y(x0[1])-8);g.strokeText('решение (1, 1)',X(1)+10,Y(1)+18);g.fillStyle=CL.red;g.fillText('решение (1, 1)',X(1)+10,Y(1)+18);
+ var rho=Math.sqrt(Math.abs(S.s*S.t))/2;$('jrJ').textContent=rho.toFixed(3);$('jrS').textContent=(rho*rho).toFixed(3);$('jk').textContent=k;
+ $('jrJ').className=rho<1?'g':'r';$('jrS').className=rho*rho<1?'g':'r';$('jso').textContent=S.s;$('jto').textContent=S.t;
+ plotRes(P);}
+function plotRes(P){var W=svg.clientWidth,H=svg.clientHeight;if(!W)return;var l=40,rr=10,tp=8,bt=22;function X(i){return l+i/MAXK*(W-l-rr);}function Y(v){var lv=Math.log10(Math.max(v,1e-16));lv=Math.max(-16,Math.min(4,lv));return tp+(1-(lv+16)/20)*(H-tp-bt);}
+ var s='';[1e4,1,1e-4,1e-8,1e-12,1e-16].forEach(function(v){var y=Y(v);s+='<line x1="'+l+'" x2="'+(W-rr)+'" y1="'+y+'" y2="'+y+'" stroke="'+CL.line+'"/><text x="'+(l-5)+'" y="'+(y+4)+'" fill="'+CL.mute+'" font-size="11" text-anchor="end">'+sci(v,0)+'</text>';});
+ [[P.rJ,CL.yellow],[P.rG,CL.pink]].forEach(function(o){s+='<polyline fill="none" stroke-width="2" stroke="'+o[1]+'" points="'+o[0].map(function(v,i){return X(i).toFixed(1)+','+Y(v).toFixed(1);}).join(' ')+'"/>';});
+ s+='<line x1="'+X(k)+'" x2="'+X(k)+'" y1="'+tp+'" y2="'+(H-bt)+'" stroke="#fff" stroke-dasharray="3 4"/><text x="'+(W-rr)+'" y="'+(H-5)+'" fill="'+CL.mute+'" font-size="11" text-anchor="end">номер шага</text>';svg.innerHTML=s;}
+function stop(){if(timer){clearInterval(timer);timer=null;}$('jPlay').textContent='▶ Пуск';}
+function play(){if(timer){stop();return;}if(k>=MAXK)k=0;$('jPlay').textContent='❚❚ Пауза';timer=setInterval(function(){k++;draw();if(k>=MAXK)stop();},REDUCED?60:450);}
+$('jPlay').onclick=play;$('jStep').onclick=function(){stop();if(k<MAXK)k++;draw();};$('jRes').onclick=function(){stop();k=0;draw();};
+['js','jt'].forEach(function(id){$(id).addEventListener('input',function(){k=Math.min(k,MAXK);draw();});});
+cv.addEventListener('click',function(ev){var r=cv.getBoundingClientRect(),sc=Math.min(r.width,r.height)/9;x0=[1+(ev.clientX-r.left-r.width/2)/sc,1-(ev.clientY-r.top-r.height/2)/sc];k=0;stop();draw();});
+onResize(cv,draw);onResize(svg,draw);k=6;
+})();}catch(e){console.error('iter',e);}
+</script>
+
+<script>
+/* ---------- обусловленность ---------- */
+try{(function(){
+var cv=$('cc'),seed=7,pts=[];for(var i=0;i<260;i++){seed=seed*16807%2147483647;var a=seed/2147483647*Math.PI*2;seed=seed*16807%2147483647;var rr=Math.sqrt(seed/2147483647);pts.push([Math.cos(a)*rr,Math.sin(a)*rr]);}
+function draw(){var r=canvasFit(cv),g=r.g,W=r.W,H=r.H,e=+$('cd').value,dl=Math.pow(10,-e),A=[[1,1],[1,1+dl]],det=dl,sc=Math.min(W,H)/7,eps=0.02;
+ function X(x){return W/2+(x-1)*sc;}function Y(y){return H/2-(y-1)*sc;}
+ g.clearRect(0,0,W,H);g.strokeStyle='#232832';g.lineWidth=1;for(var k=-6;k<=8;k++){g.beginPath();g.moveTo(X(k),0);g.lineTo(X(k),H);g.stroke();g.beginPath();g.moveTo(0,Y(k));g.lineTo(W,Y(k));g.stroke();}
+ function line(a,b,c,col){g.strokeStyle=col;g.lineWidth=2.5;g.beginPath();var xa=1-W/sc,xb=1+W/sc;g.moveTo(X(xa),Y((c-a*xa)/b));g.lineTo(X(xb),Y((c-a*xb)/b));g.stroke();}
+ line(1,1,2,CL.blue);line(1,1+dl,2+dl,CL.green);
+ g.fillStyle='rgba(88,196,221,.8)';pts.forEach(function(p){var db=[p[0]*eps,p[1]*eps],x=(db[0]*(1+dl)-db[1])/det,y=(-db[0]+db[1])/det;g.fillRect(X(1+x)-1.5,Y(1+y)-1.5,3,3);});
+ g.strokeStyle=CL.yellow;g.lineWidth=2;g.beginPath();g.arc(X(1),Y(1),eps*sc,0,7);g.stroke();
+ g.fillStyle=CL.red;g.beginPath();g.arc(X(1),Y(1),4,0,7);g.fill();
+ var s1=A[0][0]*A[0][0]+A[0][1]*A[0][1]+A[1][0]*A[1][0]+A[1][1]*A[1][1],smax2=(s1+Math.sqrt(s1*s1-4*det*det))/2,cond=smax2/Math.abs(det);
+ $('cK').textContent=sci(cond,2);$('cL').textContent='×'+sci(Math.sqrt(smax2)/Math.abs(det),2);$('cdo').textContent='δ = '+sci(dl,1);}
+$('cd').addEventListener('input',draw);onResize(cv,draw);
+var H=[[5,4.766e5,1.264e-11],[7,4.754e8,7.353e-9],[9,4.932e11,5.436e-6],[12,1.659e16,0.1272]];
+$('hil').innerHTML=H.map(function(h){var ok=Math.max(0,Math.min(16,Math.round(-Math.log10(h[2])))),pred=Math.max(0,16-Math.log10(h[1]));var cells='';for(var i=0;i<16;i++)cells+='<i class="'+(i<ok?'ok':'')+'"></i>';
+ return '<div class="digits"><span>H<sub>'+h[0]+'</sub></span><div class="dg" title="верных цифр ≈ '+ok+'">'+cells+'</div><em class="m" style="font-style:normal;white-space:nowrap">ν = '+sci(h[1],1)+' · верно '+ok+', прогноз '+pred.toFixed(1)+'</em></div>';}).join('');
+})();}catch(e){console.error('cond',e);}
+</script>
+
+<script>
+/* ---------- спектр K и счёт итераций ---------- */
+try{(function(){
+var cv=$('spec');
+function mu(a){return 2-2*Math.cos(Math.PI*a/SIDE);}
+function iterCount(method){var k0=G.k0,kc=G.kc,f=loadVec(),d=NB.map(function(nb){return k0+nb.length*kc;}),x=new Float64Array(NN),thr=1e-12+1e-9*norm(f),r=new Float64Array(NN),MAX=60000;
+ for(var it=0;it<=MAX;it++){var rs=0;for(var i=0;i<NN;i++){var s=d[i]*x[i];for(var a=0;a<NB[i].length;a++)s-=kc*x[NB[i][a]];r[i]=f[i]-s;rs+=r[i]*r[i];}rs=Math.sqrt(rs);if(!isFinite(rs))return -1;if(rs<=thr)return it;if(it===MAX)return -1;
+  if(method==='j'){for(var i2=0;i2<NN;i2++)x[i2]+=r[i2]/d[i2];}else{for(var i3=0;i3<NN;i3++){var s2=f[i3];for(var b=0;b<NB[i3].length;b++)s2+=kc*x[NB[i3][b]];x[i3]=s2/d[i3];}}}return -1;}
+function draw(){var r=canvasFit(cv),g=r.g,W=r.W,H=r.H,l=20,rr=20,lo=-1.5,hi=3.3;function X(v){return l+(Math.log10(Math.max(v,Math.pow(10,lo)))-lo)/(hi-lo)*(W-l-rr);}
+ g.clearRect(0,0,W,H);var y=H*0.55;g.strokeStyle=CL.mute;g.lineWidth=1.5;g.beginPath();g.moveTo(l,y);g.lineTo(W-rr,y);g.stroke();g.fillStyle=CL.mute;g.font='12px Golos Text, sans-serif';g.textAlign='center';
+ for(var p=-1;p<=3;p++){var xx=X(Math.pow(10,p));g.beginPath();g.moveTo(xx,y-5);g.lineTo(xx,y+5);g.stroke();g.fillText(sci(Math.pow(10,p),0),xx,y+22);}
+ var ev=[];for(var a=0;a<SIDE;a++)for(var b=0;b<SIDE;b++)ev.push([G.k0+G.kc*(mu(a)+mu(b)),a,b]);ev.sort(function(p,q){return p[0]-q[0];});
+ ev.forEach(function(e,i){var x=X(e[0]),col=i===0?CL.red:(i===NN-1?CL.yellow:CL.blue);g.fillStyle=col;g.beginPath();g.arc(x,y-14-(i%3)*9,5,0,7);g.fill();});
+ var lmin=ev[0][0],lmax=ev[NN-1][0];g.textAlign='left';g.font='14px Golos Text, sans-serif';g.lineWidth=4;g.strokeStyle=CL.bg;
+ var t1='λmin = k₀ = '+sci(lmin,2),t2='λmax = '+sci(lmax,3);
+ var x1=Math.min(X(lmin),W-170);g.strokeText(t1,Math.max(4,x1-10),26);g.fillStyle=CL.red;g.fillText(t1,Math.max(4,x1-10),26);
+ g.textAlign='right';g.strokeText(t2,W-8,H-12);g.fillStyle=CL.yellow;g.fillText(t2,W-8,H-12);g.textAlign='left';
+ if(G.k0===0){g.fillStyle=CL.red;g.fillText('λ = 0 → K вырождена',8,H-12);}}
+function modeGrid(a,b,title,col){var s='<div><svg viewBox="0 0 110 110" width="110" height="110" role="img" aria-label="'+title+'">';for(var i=0;i<SIDE;i++)for(var j=0;j<SIDE;j++){var v=Math.cos(Math.PI*a*(i+0.5)/SIDE)*Math.cos(Math.PI*b*(j+0.5)/SIDE);s+='<rect x="'+(5+j*20)+'" y="'+(5+i*20)+'" width="18" height="18" rx="3" fill="'+(v>=0?CL.blue:CL.orange)+'" opacity="'+(0.25+0.75*Math.abs(v))+'"/>';}
+ return s+'</svg><div class="cap" style="margin:2px 0 0;max-width:120px">'+title+'</div></div>';}
+$('modes').innerHTML=modeGrid(0,0,'мягкая: λ = k₀')+modeGrid(1,0,'плавная волна')+modeGrid(4,4,'жёсткая: шахматка');
+var pend=0;function upd(){$('sk0').value=K0S.indexOf(G.k0);$('sk0o').textContent=G.k0+' Н/м';draw();$('sCond').textContent=G.k0>0?sci(lamMax(G.k0,G.kc)/G.k0,2):'∞';
+ var st=null;try{st=staticSol();}catch(e){}$('sD').textContent=st?(Math.max.apply(null,st.map(Math.abs))*1000).toFixed(1)+' мм':'нет';
+ cancelAnimationFrame(pend);pend=requestAnimationFrame(function(){if(G.k0===0){$('sJ').textContent='не сх.';$('sS').textContent='не сх.';return;}var j=iterCount('j'),s=iterCount('s');$('sJ').textContent=j<0?'> 60000':j;$('sS').textContent=s<0?'> 60000':s;});}
+$('sk0').addEventListener('input',function(){setG({k0:K0S[+this.value]});});
+G.subs.push(upd);onResize(cv,draw);upd();
+})();}catch(e){console.error('spec',e);}
+</script>
+
+<script>
+/* ---------- Ньютон в 1D ---------- */
+try{(function(){
+var cv=$('nc'),ROOT=-1.7692923542386314,k=0,timer=null;
+function f(x){return x*x*x-2*x+2;}function df(x){return 3*x*x-2;}
+function seq(){var x=+$('nx').value,a=[x];for(var i=0;i<8;i++){var d=df(x);if(Math.abs(d)<1e-14)break;x=x-f(x)/d;a.push(x);if(Math.abs(x)>1e6)break;}return a;}
+function draw(){var r=canvasFit(cv),g=r.g,W=r.W,H=r.H,S=seq(),xl=-3.2,xr=2.7,yb=-8,yt=12;function X(x){return (x-xl)/(xr-xl)*W;}function Y(y){return H-(y-yb)/(yt-yb)*H;}
+ g.clearRect(0,0,W,H);g.strokeStyle='#3a414c';g.lineWidth=1;g.beginPath();g.moveTo(0,Y(0));g.lineTo(W,Y(0));g.moveTo(X(0),0);g.lineTo(X(0),H);g.stroke();
+ g.strokeStyle=CL.blue;g.lineWidth=3;g.beginPath();for(var px=0;px<=W;px+=2){var x=xl+px/W*(xr-xl);if(px)g.lineTo(px,Y(f(x)));else g.moveTo(px,Y(f(x)));}g.stroke();
+ var n=Math.min(k,S.length-1);for(var i=0;i<n;i++){var a=S[i],b=S[i+1];g.strokeStyle='rgba(244,211,94,.9)';g.lineWidth=1.5;g.setLineDash([4,4]);g.beginPath();g.moveTo(X(a),Y(0));g.lineTo(X(a),Y(f(a)));g.stroke();g.setLineDash([]);
+  g.strokeStyle=CL.yellow;g.lineWidth=2;g.beginPath();g.moveTo(X(a),Y(f(a)));g.lineTo(X(b),Y(0));g.stroke();g.fillStyle=CL.yellow;g.beginPath();g.arc(X(a),Y(f(a)),4,0,7);g.fill();}
+ for(var j=0;j<=n;j++){g.fillStyle=j===n?'#fff':CL.yellow;g.beginPath();g.arc(X(S[j]),Y(0),j===n?6:4,0,7);g.fill();}
+ g.fillStyle=CL.red;g.beginPath();g.arc(X(ROOT),Y(0),4,0,7);g.fill();g.font='14px Golos Text, sans-serif';g.fillStyle=CL.mute;g.fillText('f(x) = x³ − 2x + 2',12,22);
+ var h='k   x_k              верных цифр\n';for(var q=0;q<=n;q++){var e=Math.abs(S[q]-ROOT),dig=e===0?16:Math.max(0,Math.min(16,-Math.log10(e)));h+=(q+'   ').slice(0,4)+(S[q].toFixed(13)+'                 ').slice(0,17)+'  '+'█'.repeat(Math.round(dig))+' '+dig.toFixed(1)+'\n';}
+ $('nhist').textContent=h;$('nxo').textContent=(+$('nx').value).toFixed(2);}
+function run(){if(timer)clearInterval(timer);k=0;draw();timer=setInterval(function(){k++;draw();if(k>=8){clearInterval(timer);timer=null;}},REDUCED?50:700);}
+$('nx').addEventListener('input',function(){if(timer){clearInterval(timer);timer=null;}k=8;draw();});
+document.querySelectorAll('[data-x]').forEach(function(b){b.onclick=function(){$('nx').value=this.getAttribute('data-x');run();};});
+onResize(cv,draw);k=8;
+})();}catch(e){console.error('newton',e);}
+</script>
+
+<script>
+/* ---------- рука: Ньютон и карта сходимости ---------- */
+var L1=0.7,L2=0.7,BZ=1.7;
+function ep(q){var a=q[0]+q[1];return [L1*Math.sin(q[0])+L2*Math.sin(a),BZ-L1*Math.cos(q[0])-L2*Math.cos(a)];}
+function jac(q){var a=q[0]+q[1];return [[L1*Math.cos(q[0])+L2*Math.cos(a),L2*Math.cos(a)],[L1*Math.sin(q[0])+L2*Math.sin(a),L2*Math.sin(a)]];}
+function cond2(M){var a=M[0][0],b=M[0][1],c=M[1][0],d=M[1][1],s=a*a+b*b+c*c+d*d,det=Math.abs(a*d-b*c);if(det===0)return Infinity;var smax2=(s+Math.sqrt(Math.max(0,s*s-4*det*det)))/2;return smax2/det;}
+function ikDiag(t,q0,o){o=o||{};var tol=o.tol||1e-9,maxIt=o.maxIter||40,ls=o.ls!==false;var q=q0.slice(),p=ep(q),F=[p[0]-t[0],p[1]-t[1]],res=[Math.hypot(F[0],F[1])],path=[q.slice()],conds=[],status='max_iter',it=0;
+ while(true){if(res[res.length-1]<=tol){status='converged';break;}if(it>=maxIt)break;var J=jac(q),c=cond2(J);conds.push(c);if(!isFinite(c)||c>1e12){status='singular';break;}
+  var dq;try{dq=gaussSolve(J,[-F[0],-F[1]]);}catch(e){status='singular';break;}if(!isFinite(dq[0])||!isFinite(dq[1])){status='singular';break;}
+  var al=1,rold=res[res.length-1],pn=ep([q[0]+dq[0],q[1]+dq[1]]),Fn=[pn[0]-t[0],pn[1]-t[1]];
+  if(ls){while(Math.hypot(Fn[0],Fn[1])>=rold){al/=2;if(al<1e-10)break;pn=ep([q[0]+al*dq[0],q[1]+al*dq[1]]);Fn=[pn[0]-t[0],pn[1]-t[1]];}if(al<1e-10){status='no_step';break;}}
+  q=[q[0]+al*dq[0],q[1]+al*dq[1]];F=Fn;it++;res.push(Math.hypot(F[0],F[1]));path.push(q.slice());}
+ return {q:q,iterations:it,status:status,res:res,path:path,cond:conds};}
+function wrapA(a){return Math.atan2(Math.sin(a),Math.cos(a));}
+try{(function(){
+var ac=$('ac'),bm=$('bm'),T=[0.5,0.9],q0=[0.3,0.5],D=null,k=0,timer=null,mapImg=null,mapM=40;
+function analytic(t){var dx=t[0],dz=BZ-t[1],r=Math.hypot(dx,dz),c=(r*r-L1*L1-L2*L2)/(2*L1*L2);if(c<-1||c>1)return [];var q2=Math.acos(c),phi=Math.atan2(dx,dz);return [[phi-Math.atan2(L2*Math.sin(q2),L1+L2*Math.cos(q2)),q2],[phi-Math.atan2(L2*Math.sin(-q2),L1+L2*Math.cos(-q2)),-q2]];}
+function W2S(d,x,z){return [d.W/2+x*d.s,d.H/2-(z-BZ)*d.s];}
+function drawArm(){var r=canvasFit(ac),g=r.g,d={W:r.W,H:r.H,s:Math.min(r.W,r.H)/3.3};g.clearRect(0,0,d.W,d.H);
+ var b=W2S(d,0,BZ);g.fillStyle='#1e232b';g.beginPath();g.arc(b[0],b[1],1.4*d.s,0,7);g.fill();g.strokeStyle='#39414d';g.lineWidth=1;g.stroke();
+ g.font='13px Golos Text, sans-serif';g.fillStyle=CL.mute;g.fillText('рабочая зона, R = 1.4 м',8,18);
+ function arm(q,col,w,alpha){var e=[L1*Math.sin(q[0]),BZ-L1*Math.cos(q[0])],p=ep(q),A=W2S(d,0,BZ),E=W2S(d,e[0],e[1]),P=W2S(d,p[0],p[1]);g.globalAlpha=alpha;g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(E[0],E[1]);g.lineTo(P[0],P[1]);g.stroke();g.fillStyle=col;g.beginPath();g.arc(E[0],E[1],w*0.8,0,7);g.fill();g.globalAlpha=1;return P;}
+ var sol=analytic(T);sol.forEach(function(q,i){arm(q,i===0?CL.blue:CL.orange,5,0.28);});
+ if(D){var tr=D.path.slice(0,k+1);g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.5;g.setLineDash([3,4]);g.beginPath();tr.forEach(function(q,i){var P=ep(q),S=W2S(d,P[0],P[1]);if(i)g.lineTo(S[0],S[1]);else g.moveTo(S[0],S[1]);});g.stroke();g.setLineDash([]);
+  tr.forEach(function(q){var P=ep(q),S=W2S(d,P[0],P[1]);g.fillStyle='#fff';g.beginPath();g.arc(S[0],S[1],3,0,7);g.fill();});
+  var qc=D.path[Math.min(k,D.path.length-1)],tip=arm(qc,'#e9ecef',7,1),J=jac(qc);
+  g.strokeStyle=CL.yellow;g.lineWidth=2;g.beginPath();for(var a=0;a<=64;a++){var th=a/64*2*Math.PI,vx=J[0][0]*Math.cos(th)+J[0][1]*Math.sin(th),vz=J[1][0]*Math.cos(th)+J[1][1]*Math.sin(th),px=tip[0]+vx*0.22*d.s,pz=tip[1]-vz*0.22*d.s;if(a)g.lineTo(px,pz);else g.moveTo(px,pz);}g.stroke();}
+ g.fillStyle='#e9ecef';g.beginPath();g.arc(b[0],b[1],7,0,7);g.fill();
+ var Ts=W2S(d,T[0],T[1]);g.strokeStyle=CL.red;g.lineWidth=3;g.beginPath();g.arc(Ts[0],Ts[1],9,0,7);g.stroke();g.beginPath();g.moveTo(Ts[0]-14,Ts[1]);g.lineTo(Ts[0]+14,Ts[1]);g.moveTo(Ts[0],Ts[1]-14);g.lineTo(Ts[0],Ts[1]+14);g.stroke();}
+function computeMap(){mapM=$('aHi').checked?80:40;var M=mapM,ls=$('aLS').checked,img=[],cnt={converged:0,singular:0,max_iter:0,no_step:0};
+ for(var i=0;i<M;i++){var row=[];for(var j=0;j<M;j++){var q20=-Math.PI+i*2*Math.PI/M,q10=-Math.PI+j*2*Math.PI/M,r=ikDiag(T,[q10,q20],{ls:ls});cnt[r.status]++;row.push(r.status==='converged'?{s:r.status,b:Math.sign(wrapA(r.q[1])),it:r.iterations}:{s:r.status});}img.push(row);}
+ mapImg=img;var tot=M*M;$('bmStat').innerHTML='Сетка '+M+'×'+M+' = '+tot+' стартов: <span class="g">сошлось '+cnt.converged+'</span>, J вырожден '+cnt.singular+', лимит шагов '+cnt.max_iter+', шаг не найден '+cnt.no_step+'.';}
+function drawMap(){var r=canvasFit(bm),g=r.g,W=r.W,H=r.H;g.clearRect(0,0,W,H);if(!mapImg)return;var M=mapM,cw=W/M,ch=H/M;
+ for(var i=0;i<M;i++)for(var j=0;j<M;j++){var c=mapImg[i][j],col;if(c.s==='converged'){var lt=Math.max(0.35,1-c.it/14);col=c.b>0?'rgba(88,196,221,'+lt+')':'rgba(255,159,67,'+lt+')';}else col=c.s==='singular'?'#000':(c.s==='max_iter'?'#5b6470':'#7a2e3a');g.fillStyle=col;g.fillRect(j*cw,H-(i+1)*ch,cw+0.6,ch+0.6);}
+ function S(q1,q2){return [(wrapA(q1)+Math.PI)/(2*Math.PI)*W,H-(wrapA(q2)+Math.PI)/(2*Math.PI)*H];}
+ analytic(T).forEach(function(q){var p=S(q[0],q[1]);g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();g.arc(p[0],p[1],7,0,7);g.stroke();});
+ var s=S(q0[0],q0[1]);g.strokeStyle='#fff';g.lineWidth=1.5;g.beginPath();g.moveTo(s[0]-10,s[1]);g.lineTo(s[0]+10,s[1]);g.moveTo(s[0],s[1]-10);g.lineTo(s[0],s[1]+10);g.stroke();
+ g.font='13px Golos Text, sans-serif';g.lineWidth=4;g.strokeStyle='rgba(0,0,0,.7)';g.fillStyle='#fff';g.strokeText('q₁ старт →',W-90,H-8);g.fillText('q₁ старт →',W-90,H-8);g.strokeText('↑ q₂ старт',8,18);g.fillText('↑ q₂ старт',8,18);}
+function info(){var n=D.path.length-1,kk=Math.min(k,n),q=D.path[kk];$('aSt').textContent=kk<n?'идёт…':({converged:'сошёлся',singular:'J вырожден',max_iter:'лимит шагов',no_step:'шаг не найден'})[D.status];$('aSt').className=kk<n?'':(D.status==='converged'?'g':'r');$('aIt').textContent=kk;
+ var det=L1*L2*Math.sin(q[1]);$('aDet').textContent=sci(det,2);$('aCo').textContent=sci(cond2(jac(q)),2);
+ var h='k  ‖F‖ (м)       q₁        q₂\n';for(var i=0;i<=kk;i++)h+=(i+'  ').slice(0,3)+(sci(D.res[i],2)+'           ').slice(0,12)+(D.path[i][0].toFixed(4)+'    ').slice(0,10)+D.path[i][1].toFixed(4)+'\n';
+ if(kk===n&&D.status!=='converged'){var dist=Math.hypot(T[0],T[1]-BZ);h+=dist>1.4?'\nЦель недостижима: |p*−подвес| = '+dist.toFixed(3)+' > 1.4,\nневязка ≥ '+(dist-1.4).toFixed(3)+' м при любом старте.':'\nЦель достижима — не повезло со стартом.';}
+ $('ahist').textContent=h;}
+function solve(anim){if(timer){clearInterval(timer);timer=null;}D=ikDiag(T,q0,{ls:$('aLS').checked});if(anim&&!REDUCED){k=0;timer=setInterval(function(){k++;drawArm();info();if(k>=D.path.length-1){clearInterval(timer);timer=null;}},450);}else k=D.path.length-1;drawArm();info();}
+function full(){computeMap();drawMap();solve(true);}
+ac.addEventListener('click',function(ev){var r=ac.getBoundingClientRect(),s=Math.min(r.width,r.height)/3.3;T=[(ev.clientX-r.left-r.width/2)/s,BZ-(ev.clientY-r.top-r.height/2)/s];full();});
+bm.addEventListener('click',function(ev){var r=bm.getBoundingClientRect();q0=[-Math.PI+(ev.clientX-r.left)/r.width*2*Math.PI,-Math.PI+(1-(ev.clientY-r.top)/r.height)*2*Math.PI];drawMap();solve(true);});
+document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){var v=this.getAttribute('data-t').split(',');T=[+v[0],+v[1]];full();};});
+$('aLS').onchange=full;$('aHi').onchange=function(){computeMap();drawMap();};$('aPlay').onclick=function(){solve(true);};
+onResize(ac,drawArm);onResize(bm,drawMap);computeMap();solve(false);
+})();}catch(e){console.error('arm',e);}
+</script>
+
+<script>
+/* ---------- траектория-восьмёрка ---------- */
+try{(function(){
+var cv=$('tc');function traj(ph){return [0.45+0.25*Math.sin(ph),0.95+0.20*Math.sin(2*ph)];}
+function build(N){var qg=[-0.4,1.7],Q=[],mx=0;for(var k=0;k<=N;k++){var r=ikDiag(traj(2*Math.PI*k/N),qg);if(r.status!=='converged')return null;qg=r.q;Q.push(qg.slice());mx=Math.max(mx,r.iterations);}return {Q:Q,mx:mx};}
+function draw(){var N=+$('tN').value,B=build(N),r=canvasFit(cv),g=r.g,W=r.W,H=r.H;g.clearRect(0,0,W,H);$('tNo').textContent=N+' (T = 12 с → '+(N/12).toFixed(1)+' узл/с)';if(!B)return;
+ var s=Math.min(W/0.75,H/0.6);function X(x){return W/2+(x-0.45)*s;}function Y(z){return H/2-(z-0.95)*s;}
+ g.strokeStyle=CL.pink;g.lineWidth=2;g.beginPath();for(var i=0;i<=400;i++){var p=traj(2*Math.PI*i/400);if(i)g.lineTo(X(p[0]),Y(p[1]));else g.moveTo(X(p[0]),Y(p[1]));}g.stroke();
+ var emax=0,sub=24;g.strokeStyle=CL.green;g.lineWidth=2.5;g.beginPath();
+ for(var k=0;k<N;k++)for(var j=0;j<=sub;j++){var a=j/sub,q=[B.Q[k][0]*(1-a)+B.Q[k+1][0]*a,B.Q[k][1]*(1-a)+B.Q[k+1][1]*a],p2=ep(q),tr=traj(2*Math.PI*(k+a)/N);emax=Math.max(emax,Math.hypot(p2[0]-tr[0],p2[1]-tr[1]));if(k===0&&j===0)g.moveTo(X(p2[0]),Y(p2[1]));else g.lineTo(X(p2[0]),Y(p2[1]));}
+ g.stroke();g.fillStyle='#fff';B.Q.forEach(function(q){var p=ep(q);g.beginPath();g.arc(X(p[0]),Y(p[1]),N>90?1.5:3.5,0,7);g.fill();});
+ $('tE').textContent=(emax*1000).toFixed(emax<0.001?3:1)+' мм';$('tI').textContent=B.mx;}
+$('tN').addEventListener('input',draw);onResize(cv,draw);
+var lab=[['T=12 с, 30/с',0.033,0.807],['T=6 с, 30/с',0.133,3.031],['T=3 с, 30/с',0.530,10.939],['T=6 с, 10/с',1.193,2.662]];
+$('tLab').innerHTML=lab.map(function(r){return '<div class="bar"><span>'+r[0]+'</span><span style="display:grid;gap:3px"><i style="width:'+(100*r[2]/10.939).toFixed(1)+'%;background:'+CL.blue+'"></i><i style="width:'+(100*r[1]/10.939).toFixed(1)+'%;background:'+CL.green+'"></i></span><em>слеж. '+r[2].toFixed(2)+' · интерп. '+r[1].toFixed(2)+' мм</em></div>';}).join('')+'<div class="legend"><span><i style="background:var(--blue)"></i>слежение (макс.)</span><span><i style="background:var(--green)"></i>интерполяция (макс.)</span><span>IK везде ≈ 10⁻⁹ м</span></div>';
+})();}catch(e){console.error('traj',e);}
+</script>
+
+<script>
+/* ---------- вопросы ---------- */
+try{(function(){
+var Q=[
+['Зачем выбор главного элемента? Пример, где без него ломается.','<p>На ведущий элемент делим. Если он 0 — делить нельзя (A_pivot = [[0, 2], [1, 3]]: на первом шаге a₁₁ = 0). Если он мал — множитель m = a_ik/a_kk огромен, и при вычитании большие числа «съедают» маленькие: теряются значащие цифры (ε-ловушка выше: при ε = 10⁻¹⁷ ответ без выбора — мусор).</p><p>Частичный выбор: в столбце берём строку с max |a_ik| ⇒ |m| ≤ 1, ошибки округления не раздуваются.</p>'],
+['LUP: что хранит P и почему при перестановке трогается уже заполненная часть L?','<p>P — матрица перестановок: запоминает, в каком порядке переставлены уравнения, PA = LU. При решении сначала переставляем b: Ly = Pb, Ux = y.</p><p>L хранит множители, а каждый множитель принадлежит своему уравнению. Переставили уравнения k и p ⇒ их старые множители (столбцы L левее k) переезжают вместе с ними. Единичная диагональ и пустая часть не трогаются: <code>L[[k,p], :k] = L[[p,k], :k]</code>.</p>'],
+['Когда применим Холецкий, почему он примерно вдвое дешевле LU, что означает отказ?','<p>Только для симметричной положительно определённой матрицы. A = LLᵀ: считаем один треугольник, второй — его транспонирование. ~n³/3 операций против 2n³/3 у LU, и выбор главного не нужен.</p><p>Отказ — под корнем ≤ 0: матрица не SPD (седло) или численно почти вырождена (HᵀH, n = 12). На не-SPD это правильная диагностика.</p>'],
+['Разложение O(n³) против треугольных решений O(n²): когда выгодно раскладывать один раз?','<p>Когда правых частей много, а матрица одна (много нагрузок на одну решётку). Гаусс m раз: m·⅔n³. LU: ⅔n³ + m·2n². В А4.2 (n = 100, 12 нагрузок): Гаусс×12 9.2 мс, LU 2.6 мс, Холецкий 2.2 мс.</p>'],
+['Якоби и Зейдель: формулы, условия сходимости, связь скорости со спектральным радиусом.','<p>Якоби: x_i ← (b_i − Σ_{j≠i} a_ij x_j)/a_ii по старому вектору. Зейдель: для j < i — уже новые значения.</p><p>Ошибка e_{k+1} = B·e_k ⇒ ‖e_k‖ ~ ρ(B)^k; сходится ⇔ ρ(B) < 1; шагов ≈ ln(1/tol)/ln(1/ρ). Достаточно: строгое диагональное преобладание (оба); SPD ⇒ Зейдель сходится.</p><p>У нас ρ_Я = 0.896, ρ_З = 0.803 = ρ_Я² ⇒ 179 и 89 шагов.</p>'],
+['Число обусловленности: определение и оценка ошибки через ν(A) и невязку.','<p>ν(A) = ‖A‖·‖A⁻¹‖ = σmax/σmin (для SPD λmax/λmin). Оценки: ‖δx‖/‖x‖ ≤ ν·‖δb‖/‖b‖ и ‖x − x*‖/‖x*‖ ≤ ν·‖r‖/‖b‖. На практике теряем ≈ log₁₀ν цифр из 16.</p>'],
+['Почему малая невязка не означает малую ошибку? Как связаны ν(HᵀH) и ν(H)?','<p>Невязка показывает, насколько Ax близко к b. У почти вырожденной матрицы сдвиг x вдоль «мягкого» направления почти не меняет Ax. H₁₂: невязка 2·10⁻¹⁷, ошибка 0.13, ν = 1.7·10¹⁶ — по оценке ошибка до ν·невязка ≈ 0.35, всё сходится.</p><p>Сингулярные числа HᵀH — это σ_i², поэтому ν(HᵀH) = ν(H)². Нормальные уравнения квадратят обусловленность.</p>'],
+['Почему K симметрична и положительно определена при k₀ > 0? Что при k₀ = 0?','<p>Симметрия: связь i–j даёт −k_c и в K_ij, и в K_ji (действие = противодействию). uᵀKu = k₀Σu_i² + k_cΣ(u_i − u_j)² > 0 при u ≠ 0.</p><p>k₀ = 0: u = 1 (общий сдвиг) даёт 0 ⇒ K·1 = 0, ранг 24, det = 0. Равновесие есть только если Σf = 0 (1ᵀK = 0 ⇒ 1ᵀf = 0), и тогда решений бесконечно много: u + c·1. У нас Σf = 8 Н ⇒ равновесия нет, решатели правильно отказывают.</p>'],
+['Ньютон: вывод шага, квадратичная сходимость, почему она локальная. Смысл det J = l₁l₂ sin q₂.','<p>F(q + Δq) ≈ F(q) + JΔq = 0 ⇒ JΔq = −F ⇒ q ← q + Δq. Рядом с простым корнем ошибка ≈ C·e² (у нас 1.8·10⁻¹ → 1.7·10⁻² → 2.5·10⁻⁴ → 5.6·10⁻⁸, отношение ‖F_{k+1}‖/‖F_k‖² ≈ 1). Локальная — потому что линеаризация хороша только рядом; издалека шаг перелетает (360 стартов без демпфирования).</p><p>det J — площадь параллелограмма из столбцов J. sin q₂ = 0 — рука вытянута или сложена: кисть не может двигаться по радиусу, J вырожден.</p>'],
+['Недостижимость против неудачного старта. Несколько ветвей решения.','<p>Недостижимая: |p* − подвес| > l₁ + l₂ (у нас 1.562 > 1.4) — решения нет, невязка ≥ 0.162 м из любого старта. Неудачный старт: решение есть, но из этой точки не дошли (q₂ = 0 ⇒ вырожденный J; чистый Ньютон перелетает).</p><p>Две ветви — локоть вверх/вниз: (−0.273, 1.663) и (1.390, −1.663); на карте синие и оранжевые области. Углы сравниваем по модулю 2π.</p>'],
+['Три вида ошибки в Б3 и от чего зависит каждая.','<p>IK в узлах — ~10⁻⁹ м, задаёт tol Ньютона. Интерполяция между узлами (линейно по углам) — ∝ h²: реже узлы ⇒ быстрее растёт (10 узл/с вместо 30 ⇒ ×9). Слежение — физика PD-регулятора без компенсации инерции, ∝ ускорениям ∝ 1/T². Главный вклад — слежение.</p>'],
+['Предскажи: SIDE ×2 — во сколько раз вырастет время Гаусса? Шаги Якоби?','<p>n = SIDE² вырастет в 4 раза ⇒ O(n³) ⇒ теоретически ×64. Измерено 10→20: ×27 (на малых n мешают накладные расходы Python). Шаги Якоби почти не меняются (179 → 193 → 197): ν(K) ≤ (k₀ + 8k_c)/k₀ = 22.3 не зависит от размера, потому что λmin = k₀.</p>'],
+['Предскажи: k₀ уменьшили в 10 раз — ν(K), итерации, прогиб?','<p>λmin = k₀ ↓10 ⇒ ν ↑ ≈ 10 (20.3 → 194). Шаги ∝ ν: Якоби 179 → 1676, Зейдель 89 → 825. Прогиб растёт меньше: 73.9 → 273 мм (×3.7), потому что 1/k₀ растёт только мягкая мода (общий сдвиг), локальную вмятину держат связи.</p>'],
+['Предскажи: старт Ньютона с q₂ = 0 — что будет?','<p>J(q) вырожден (det = l₁l₂·sin 0 = 0, cond ~10¹⁶) ⇒ сразу статус singular, 0 итераций, RuntimeError из inverse_kinematics. На карте — горизонтальные чёрные полосы q₂ = 0 и q₂ = −π.</p>'],
+['Предскажи: время обхода уменьшили вдвое — какая ошибка вырастет?','<p>IK не изменится (~10⁻⁹). Интерполяция ×4: узлов на петлю вдвое меньше, ошибка ∝ h² (0.033 → 0.133 мм). Слежение ≈ ×4 по 1/T² (0.81 → 3.03 мм) — оно и главное по величине.</p>'],
+['Почему MuJoCo совпало с СЛАУ не до 10⁻¹⁶, а до 2.7·10⁻⁶?','<p>Симуляция — затухающие колебания M ü + C u̇ + K u = f, отклонение от равновесия убывает как e^(−ct/2m) = e^(−2t). За 6 с: e^(−12) ≈ 6·10⁻⁶. Это не ошибка решателя — просто не дождались. Масса и демпфирование влияют на путь, но положение покоя задают только K и f.</p>'],
+['Что будет, если стартовать итерации с точного решения? С близкого?','<p>С точного — 0 шагов: невязка проверяется до первого шага. С близкого (+10⁻⁴) — меньше шагов (Якоби 111 против 179), но наклон графика тот же: скорость задаёт ρ, старт меняет только начальную ошибку. Случайный старт единичной нормы хуже нуля (195): решение мало (~0.07 м), а ‖x₀‖ = 1.</p>'],
+['Что вернёт rtol = 10⁻¹² вместо 10⁻⁹?','<p>Нужно уменьшить невязку ещё в 1000 раз ⇒ дополнительно ln(1000)/ln(1/ρ) шагов: Якоби +6.9/0.11 ≈ +63, Зейдель ≈ +31. Прямым методам всё равно.</p>'],
+['Почему в решателях запрещены np.linalg.solve/inv и как это проверить?','<p>Задача — реализовать сами. В наших функциях только матричные операции, norm и cond (cond разрешён; в Ньютоне — для диагностики сингулярности). np.linalg.solve и eigh используются только как эталон и для анализа в экспериментах.</p>'],
+['Зачем копировать входы и проверять порог относительно max|A|?','<p>Требование: функции не меняют входные массивы (проверено assert_array_equal). Копия во float — чтобы целочисленная матрица не округляла деления. Порог n·eps·max|A| — потому что из-за округлений вместо нуля получается ~10⁻¹⁴ (свободная решётка), сравнение == 0 не сработало бы.</p>']];
+var KEY='lab1-know',known={};try{known=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){}
+function prog(){var n=Object.keys(known).filter(function(k){return known[k];}).length;$('qaProg').textContent='Отмечено «знаю»: '+n+' из '+Q.length+'. Отметки хранятся только в этом браузере.';}
+$('qaList').innerHTML=Q.map(function(q,i){return '<details class="qa"><summary><span>'+(i+1)+'. '+q[0]+'</span><label class="know" onclick="event.stopPropagation()"><input type="checkbox" data-q="'+i+'"'+(known[i]?' checked':'')+'> знаю</label></summary><div class="a">'+q[1]+'</div></details>';}).join('');
+$('qaList').addEventListener('change',function(e){var i=e.target.getAttribute('data-q');if(i==null)return;known[i]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(known));}catch(err){}prog();});prog();
+})();}catch(e){console.error('qa',e);}
+</script>
+<script>
+/* ---------- РАЗБОР ФОРМУЛЫ РАВНОВЕСИЯ ---------- */
+try{(function(){
+var cv=$('rc');
+var S={node:12,ui:0,uj:{},fi:8,hl:null,anim:null};
+var INFO={
+ k0:'<b class="g">k₀</b> — жёсткость опорной пружины под площадкой, Н/м: «сколько ньютонов нужно, чтобы сжать её на 1 метр». Сейчас k₀ = <b>{k0}</b> Н/м. Произведение <b class="g">k₀·u<sub>i</sub></b> — сила, с которой опора выталкивает площадку обратно вверх (закон Гука: сила = жёсткость × сжатие).',
+ ui:'<b class="y">u<sub>i</sub></b> — на сколько метров опустилась площадка номер i. Это <b>неизвестное</b>, ради него всё и решаем. Буква u — стандартная для перемещения, индекс i — номер площадки от 0 до 24. На картинке это расстояние от пунктира до жёлтой площадки.',
+ sum:'<b class="b">Σ<sub>j∈N(i)</sub></b> — «сложи по всем j из N(i)». N(i) — множество соседей площадки i (N от neighbours), ∈ — «принадлежит». То есть выпиши слагаемое k<sub>c</sub>(u<sub>i</sub> − u<sub>j</sub>) для каждого соседа и сложи. Сейчас i = <b>{node}</b>, N(i) = {<b>{nb}</b>} — слагаемых {n}.',
+ kc:'<b class="b">k<sub>c</sub></b> — жёсткость пружины-связи между соседними площадками (c — coupling, «связь»). Сейчас k<sub>c</sub> = <b>{kc}</b> Н/м. Это синие пружины на картинке.',
+ uj:'<b class="o">u<sub>j</sub></b> — прогиб соседа j. Внутри суммы j пробегает соседей по очереди, а i не меняется — это «наша» площадка. На картинке соседи оранжевые.',
+ diff:'<b>(u<sub>i</sub> − u<sub>j</sub>)</b> — насколько наша площадка ниже соседа, то есть насколько растянута пружина между ними. Обе опустились одинаково — разница 0, пружина не натянута, силы нет. Наша ниже — связь тянет её вверх (слагаемое > 0). Сосед ниже — тянет вниз (слагаемое < 0). Потяни соседа мышью ниже жёлтой площадки и посмотри на знак.',
+ eq:'<b>=</b> — это и есть равновесие. Слева — всё, чем пружины тянут площадку вверх, справа — чем груз давит вниз. Силы уравновешены — ускорения нет, площадка стоит (второй закон Ньютона: сумма сил = 0).',
+ fi:'<b class="r">f<sub>i</sub></b> — внешняя сила (груз) на площадку i, Н. Она известна. В лабе 8 Н лежат только на центральной площадке, у остальных f<sub>i</sub> = 0. Красная стрелка на картинке; меняется ползунком.'
+};
+function sub(n){return '<sub>'+n+'</sub>';}
+function nb(){return NB[S.node];}
+function dir(j){return [(j%SIDE)-(S.node%SIDE),Math.floor(j/SIDE)-Math.floor(S.node/SIDE)];}
+function fromGrid(){var sol=null;try{sol=staticSol();}catch(e){}
+ S.ui=sol?sol[S.node]:0;S.uj={};nb().forEach(function(j){S.uj[j]=sol?sol[j]:0;});S.fi=G.mult[S.node]*G.F;$('rF').value=S.fi;}
+function terms(){var t=[G.k0*S.ui];nb().forEach(function(j){t.push(G.kc*(S.ui-S.uj[j]));});return t;}
+function f4(x){return (Math.abs(x)<5e-5?0:x).toFixed(4).replace('-','−');}
+function f2(x){return (Math.abs(x)<0.005?0:x).toFixed(2).replace('-','−');}
+function fmtF(x){var s=f2(x).replace('-','−');return (x>=0.005?'+':'')+s;}
+function render(){
+ $('rFo').textContent=S.fi+' Н';
+ var tt=terms(),lhs=tt.reduce(function(a,b){return a+b;},0),i=S.node,L=[];
+ L.push('<span class="g">k₀u'+sub(i)+'</span> = '+G.k0+' · '+f4(S.ui)+' = <b>'+fmtF(tt[0])+' Н</b> <span class="m">— опора</span>');
+ nb().forEach(function(j,q){var v=tt[q+1];L.push('<span class="b">k<sub>c</sub>(u'+sub(i)+' − u'+sub(j)+')</span> = '+G.kc+' · ('+f4(S.ui)+' − '+f4(S.uj[j])+') = <b>'+fmtF(v)+' Н</b> <span class="m">— '+(Math.abs(v)<0.005?'не натянута':v>0?'тянет вверх':'тянет вниз')+'</span>');});
+ L.push('<span style="display:block;border-top:1px solid var(--line);margin-top:6px;padding-top:6px">левая часть = <b>'+f2(lhs)+' Н</b> &nbsp;&nbsp;правая часть <span class="r">f'+sub(i)+'</span> = <b>'+f2(S.fi)+' Н</b></span>');
+ $('rEq').innerHTML=L.join('<br>');
+ var d=lhs-S.fi;
+ $('rBal').innerHTML=Math.abs(d)<0.01?'<span class="g">✓ Равновесие:</span> левая часть равна правой — площадка стоит. Это и значит «u<sub>i</sub> удовлетворяет уравнению».':
+  d>0?'<span class="o">Пружины тянут вверх сильнее груза на '+f2(d)+' Н</span> → площадку вытолкнет вверх. Нажми «Отпустить площадку i».':
+  '<span class="o">Груз перевешивает пружины на '+f2(-d)+' Н</span> → площадка поедет вниз. Нажми «Отпустить площадку i».';
+ var n=nb().length,sgn=function(j){return ' + k<sub>c</sub>(u'+sub(i)+' − u'+sub(j)+')';};
+ var R=[];
+ R.push('<span class="m">1. как есть:</span> <span class="g">k₀</span>u'+sub(i)+nb().map(sgn).join('')+' = <span class="r">f'+sub(i)+'</span>');
+ R.push('<span class="m">2. раскрыли скобки, собрали u'+sub(i)+':</span> (<span class="g">k₀</span> + '+n+'<span class="b">k<sub>c</sub></span>)·u'+sub(i)+nb().map(function(j){return ' − <span class="b">k<sub>c</sub></span>·u'+sub(j);}).join('')+' = <span class="r">f'+sub(i)+'</span>');
+ R.push('<span class="m">3. числа (k₀ = '+G.k0+', k<sub>c</sub> = '+G.kc+'):</span> <span class="y">'+(+(G.k0+n*G.kc).toFixed(3))+'</span>·u'+sub(i)+nb().map(function(j){return ' − <span class="b">'+G.kc+'</span>·u'+sub(j);}).join('')+' = '+f2(S.fi));
+ R.push('<span class="m">Площадка '+i+' — '+(n===4?'внутренняя: 4 соседа':n===3?'на краю: 3 соседа':'в углу: 2 соседа')+'. Коэффициенты строки '+i+' матрицы K: на диагонали k₀ + '+n+'k<sub>c</sub>, у соседей −k<sub>c</sub>, остальные 0.</span>');
+ $('rRow').innerHTML=R.join('<br>');
+ var h='';for(var c=0;c<NN;c++){var v=c===i?G.k0+n*G.kc:(nb().indexOf(c)>=0?-G.kc:0);h+='<div class="'+(c===i?'d':v?'n':'z')+'"><i>'+c+'</i>'+(+v.toFixed(2))+'</div>';}
+ $('rStrip').innerHTML=h;
+ draw();
+}
+function showInfo(k){S.hl=k;document.querySelectorAll('#fx .tk').forEach(function(e){e.classList.toggle('act',e.getAttribute('data-k')===k);});
+ if(!k){$('fxInfo').innerHTML='Нажми или наведи на любой кусочек формулы — он подсветится и на картинке.';draw();return;}
+ $('fxInfo').innerHTML=INFO[k].replace('{k0}',G.k0).replace('{kc}',G.kc).replace('{node}',S.node).replace('{nb}',nb().join(', ')).replace('{n}',nb().length);draw();}
+/* --- рисование --- */
+var D=null;
+function geo(){var r=canvasFit(cv),W=r.W,H=r.H;var Sx=Math.min(W/3.0,H/2.9),cy=0.8*Sx+34,F0=H-(cy+0.5*Sx)-26;return {g:r.g,W:W,H:H,S:Sx,cx:W*0.5,cy:cy,F0:F0,Z:(F0-34)/0.13};}
+function lab(g,t,x,y,col,al){g.font='600 12px "JetBrains Mono",monospace';var w=g.measureText(t).width+10;var x0=al==='right'?x-w:al==='left'?x:x-w/2;g.fillStyle='rgba(18,21,26,.88)';g.beginPath();g.roundRect?g.roundRect(x0,y-10,w,19,5):g.rect(x0,y-10,w,19);g.fill();g.fillStyle=col;g.textAlign='left';g.fillText(t,x0+5,y+4);}
+function P(x,y,u){return [D.cx+(x-y)*0.866*D.S,D.cy+(x+y)*0.5*D.S+u*D.Z];}
+function zig(g,a,b,coils,amp){var dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;g.beginPath();g.moveTo(a[0],a[1]);var N=coils*2;
+ for(var k=1;k<N;k++){var t=0.12+0.76*k/N,s=(k%2?1:-1)*amp;g.lineTo(a[0]+dx*t+nx*s,a[1]+dy*t+ny*s);}g.lineTo(b[0],b[1]);g.stroke();}
+function arrow(g,x,y0,y1,col,w){g.strokeStyle=col;g.fillStyle=col;g.lineWidth=w||3;g.beginPath();g.moveTo(x,y0);g.lineTo(x,y1);g.stroke();var s=y1>y0?1:-1;g.beginPath();g.moveTo(x,y1+s*2);g.lineTo(x-7,y1-s*9);g.lineTo(x+7,y1-s*9);g.closePath();g.fill();}
+function plate(g,x,y,u,fill,glow){var h=0.25,T=8;var a=P(x-h,y-h,u),b=P(x+h,y-h,u),c=P(x+h,y+h,u),d=P(x-h,y+h,u);
+ g.fillStyle='rgba(0,0,0,.35)';g.beginPath();g.moveTo(d[0],d[1]);g.lineTo(c[0],c[1]);g.lineTo(b[0],b[1]);g.lineTo(b[0],b[1]+T);g.lineTo(c[0],c[1]+T);g.lineTo(d[0],d[1]+T);g.closePath();g.fill();
+ g.fillStyle=fill;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(c[0],c[1]);g.lineTo(d[0],d[1]);g.closePath();g.fill();
+ if(glow){g.strokeStyle='#fff';g.lineWidth=2.5;g.stroke();}}
+function draw(){if(!cv.isConnected)return;D=geo();var g=D.g;g.clearRect(0,0,D.W,D.H);
+ var hl=S.hl,ids=[S.node].concat(nb());S.lbl=[];
+ var pts=ids.map(function(j){var d=j===S.node?[0,0]:dir(j);return {j:j,x:d[0],y:d[1],u:j===S.node?S.ui:S.uj[j]};});
+ pts.sort(function(a,b){return (a.x+a.y)-(b.x+b.y);});
+ // пол
+ pts.forEach(function(p){
+  var me=p.j===S.node,top=P(p.x,p.y,p.u),base=P(p.x,p.y,0);base=[base[0],base[1]+D.F0];
+  // опорная пружина
+  var gl=me&&(hl==='k0');g.strokeStyle=me?CL.green:'#4a525c';g.lineWidth=gl?4:me?2.5:1.6;zig(g,base,[top[0],top[1]+9],9,me?9:6);
+  g.fillStyle=me?CL.green:'#4a525c';g.beginPath();g.ellipse(base[0],base[1],10,4,0,0,7);g.fill();
+  if(me){ // связи рисуем перед своей площадкой
+   pts.forEach(function(q){if(q.j===S.node)return;var h=0.25,a=P(q.x*h,q.y*h,S.ui),b=P(q.x*(1-h),q.y*(1-h),q.u);a[1]+=4;b[1]+=4;
+    var gl2=hl==='kc'||hl==='sum'||hl==='diff';var F=G.kc*(S.ui-q.u);g.strokeStyle=CL.blue;g.lineWidth=gl2?4:2.2;g.globalAlpha=Math.abs(F)<0.005?0.45:1;zig(g,a,b,6,6);g.globalAlpha=1;
+    S.lbl.push([(F>=0.005?'+':'')+(Math.abs(F)<0.005?'0':F.toFixed(2).replace('-','−'))+' Н',a[0]+(b[0]-a[0])*0.62+(q.x-q.y)*14,a[1]+(b[1]-a[1])*0.62-16,CL.blue]);});
+  }
+ });
+ // площадки (сзади вперёд), связи уже нарисованы
+ pts.forEach(function(p){var me=p.j===S.node;
+  if(me){var h=0.25,a=P(-h,-h,0),b=P(h,-h,0),c=P(h,h,0),d=P(-h,h,0);g.setLineDash([5,5]);g.strokeStyle=CL.mute;g.lineWidth=1.2;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.lineTo(c[0],c[1]);g.lineTo(d[0],d[1]);g.closePath();g.stroke();g.setLineDash([]);}
+  plate(g,p.x,p.y,p.u,me?'rgba(244,211,94,.92)':'rgba(255,159,67,.82)',(me&&(hl==='ui'||hl==='diff'))||(!me&&(hl==='uj'||hl==='diff'||hl==='sum')));
+  var c0=P(p.x,p.y,p.u);g.font='600 12px "JetBrains Mono",monospace';g.textAlign='center';g.fillStyle='#111';g.fillText(String(p.j),c0[0],c0[1]+4);
+ });
+ // размер u_i
+ var me0=P(0,0,0),me1=P(0,0,S.ui),xr=me0[0]+0.25*0.866*D.S*2+12;
+ if(Math.abs(S.ui)>0.002){g.strokeStyle=CL.yellow;g.fillStyle=CL.yellow;g.lineWidth=hl==='ui'?3:1.6;g.beginPath();g.moveTo(xr,me0[1]);g.lineTo(xr,me1[1]);g.stroke();
+  g.beginPath();g.moveTo(xr-5,me0[1]);g.lineTo(xr+5,me0[1]);g.moveTo(xr-5,me1[1]);g.lineTo(xr+5,me1[1]);g.stroke();}
+ S.lbl.forEach(function(l){lab(g,l[0],l[1],l[2],l[3]);});
+ lab(g,'u'+String(S.node).split('').map(function(c){return '₀₁₂₃₄₅₆₇₈₉'[+c];}).join('')+' = '+(S.ui*1000).toFixed(1)+' мм',xr+8,(me0[1]+me1[1])/2,CL.yellow,'left');
+ // груз
+ if(S.fi>0){var L=Math.min(70,12+S.fi*4),top=me1[1]-6;arrow(g,me1[0],top-L,top,CL.red,hl==='fi'||hl==='eq'?5:3);
+  lab(g,'f = '+S.fi+' Н',me1[0],top-L-12,CL.red);}
+ // перевес
+ var d=terms().reduce(function(a,b){return a+b;},0)-S.fi;
+ if(Math.abs(d)>0.01){var xl=me1[0]-0.25*0.866*D.S*2-14,L2=Math.min(80,12+Math.abs(d)*10),y=me1[1];arrow(g,xl,y,d>0?y-L2:y+L2,CL.orange,3);
+  lab(g,'перевес '+Math.abs(d).toFixed(2)+' Н '+(d>0?'↑':'↓'),12,22,CL.orange,'left');}
+ else lab(g,'✓ равновесие',12,22,CL.green,'left');
+}
+/* --- перетаскивание --- */
+var drag=null;
+function hit(e){var r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,best=null,bd=1e9;
+ [S.node].concat(nb()).forEach(function(j){var d=j===S.node?[0,0]:dir(j),u=j===S.node?S.ui:S.uj[j],c=P(d[0],d[1],u);var dd=Math.hypot(mx-c[0],my-c[1]);if(dd<bd){bd=dd;best=j;}});
+ return bd<0.55*D.S?{j:best,my:my}:null;}
+cv.addEventListener('pointerdown',function(e){if(!D)return;var h=hit(e);if(!h)return;S.anim=null;drag={j:h.j,y0:h.my,u0:h.j===S.node?S.ui:S.uj[h.j]};cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';e.preventDefault();});
+cv.addEventListener('pointermove',function(e){if(!drag){cv.style.cursor=D&&hit(e)?'grab':'default';return;}var r=cv.getBoundingClientRect(),u=drag.u0+(e.clientY-r.top-drag.y0)/D.Z;u=Math.max(-0.05,Math.min(0.12,u));
+ if(drag.j===S.node)S.ui=u;else S.uj[drag.j]=u;render();});
+function up(){drag=null;cv.style.cursor='grab';}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+/* --- кнопки --- */
+document.querySelectorAll('#read [data-n]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#read [data-n]').forEach(function(x){x.classList.toggle('on',x===b);});S.node=+b.getAttribute('data-n');fromGrid();render();if(S.hl)showInfo(S.hl);});});
+$('rGrid').addEventListener('click',function(){fromGrid();render();});
+$('rF').addEventListener('input',function(){S.fi=+this.value;render();});
+$('rGo').addEventListener('click',function(){var n=nb().length,den=G.k0+n*G.kc;if(den<=0)return;var s=0;nb().forEach(function(j){s+=S.uj[j];});var tgt=(S.fi+G.kc*s)/den;
+ if(REDUCED){S.ui=tgt;render();return;}var a={from:S.ui,to:tgt,t0:performance.now()};S.anim=a;
+ (function step(now){if(S.anim!==a)return;var t=Math.min(1,(now-a.t0)/800),e=1-Math.pow(1-t,3);S.ui=a.from+(a.to-a.from)*e;if(t>=1)S.ui=a.to;render();if(t<1)requestAnimationFrame(step);})(performance.now());});
+document.querySelectorAll('#fx .tk').forEach(function(el){var k=el.getAttribute('data-k');el.setAttribute('tabindex','0');el.setAttribute('role','button');
+ el.addEventListener('mouseenter',function(){showInfo(k);});el.addEventListener('click',function(){showInfo(k);});el.addEventListener('focus',function(){showInfo(k);});});
+G.subs.push(function(){fromGrid();render();if(S.hl)showInfo(S.hl);});
+onResize(cv,draw);
+fromGrid();render();
+})();}catch(e){console.error('read',e);}
+</script>
+</body>
+</html>
