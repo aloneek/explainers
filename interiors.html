@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ИИ-визуализация интерьеров — примеры</title>
+<style>
+  :root { --ink:#1d1f23; --muted:#5d6470; --line:#e4e6ea; --bg:#fafaf8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:17px/1.55 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { max-width:1080px; margin:0 auto; padding:40px 20px 64px; }
+  h1 { font-size:30px; line-height:1.2; margin:0 0 10px; }
+  h2 { font-size:21px; margin:44px 0 8px; }
+  p { margin:0 0 12px; max-width:760px; }
+  .lead { color:var(--muted); font-size:18px; }
+  figure { margin:14px 0 0; }
+  img { width:100%; height:auto; display:block; border-radius:6px; border:1px solid var(--line); background:#fff; }
+  figcaption { color:var(--muted); font-size:15px; margin-top:6px; }
+  .grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:14px; }
+  @media (max-width:700px) { .grid { grid-template-columns:1fr; } h1 { font-size:25px; } }
+  .note { margin-top:48px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ИИ-визуализация интерьеров</h1>
+  <p class="lead">Одна фотография комнаты превращается в несколько вариантов ремонта. Геометрия, окна и ракурс остаются как на исходнике, а меняются стиль, материалы и мебель. Всё собрано в ComfyUI и считается на моей видеокарте RTX 3060.</p>
+
+  <h2>Гостиная: исходник и три стиля</h2>
+  <p>Мебель стоит на тех же местах, поэтому варианты легко сравнить между собой.</p>
+  <figure>
+    <img src="interiors/room2-sheet.jpg" alt="Исходная гостиная и три варианта интерьера" loading="lazy">
+  </figure>
+
+  <h2>Комната с видом на город: лофт, джапанди, неоклассика</h2>
+  <div class="grid">
+    <figure><img src="interiors/room1-source.jpg" alt="Исходная фотография комнаты" loading="lazy"><figcaption>Исходная фотография</figcaption></figure>
+    <figure><img src="interiors/room1-loft.jpg" alt="Вариант в стиле лофт" loading="lazy"><figcaption>Лофт</figcaption></figure>
+    <figure><img src="interiors/room1-japandi.jpg" alt="Вариант в стиле джапанди" loading="lazy"><figcaption>Джапанди</figcaption></figure>
+    <figure><img src="interiors/room1-neoclassic.jpg" alt="Вариант в стиле неоклассика" loading="lazy"><figcaption>Неоклассика</figcaption></figure>
+  </div>
+
+  <h2>Точечная правка: меняется один предмет</h2>
+  <p>Можно заменить один предмет, а всё остальное в кадре оставить как было.</p>
+  <figure>
+    <img src="interiors/edit-one-object.jpg" alt="До и после замены комода на кресло" loading="lazy">
+    <figcaption>Слева исходная сцена, справа комод заменён на кресло</figcaption>
+  </figure>
+
+  <p class="note">Исходные фотографии комнат взяты с Wikimedia Commons под лицензией CC0. Модели: RealVisXL V5.0, ControlNet Union SDXL, Depth Anything V2 Small, IP-Adapter. Генерация локальная, на своём ПК.</p>
+</main>
+</body>
+</html>
